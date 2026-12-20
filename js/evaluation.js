@@ -19,6 +19,8 @@
         sectionPosition,
         sectionLength: section.questions.length
     })));
+    const TOTAL = allQuestions.length;
+    const displayNumber = question => pad(allQuestions.findIndex(item => item.id === question.id) + 1);
     const sectionStart = sections.map((section, index) => allQuestions.findIndex(question => question.sectionIndex === index));
 
     const elements = {};
@@ -431,8 +433,8 @@
         elements['journey-progress-track'].setAttribute('aria-valuenow', String(answered));
         elements['journey-progress-track'].setAttribute('aria-valuetext', `أجبت عن ${answered} من ${allQuestions.length} سؤالاً اختيارياً`);
         elements['answered-count'].textContent = String(answered);
-        elements['sidebar-answered-count'].textContent = `${answered}/40`;
-        if (elements['toolbar-answered-count']) elements['toolbar-answered-count'].textContent = `${answered}/40`;
+        elements['sidebar-answered-count'].textContent = `${answered}/${TOTAL}`;
+        if (elements['toolbar-answered-count']) elements['toolbar-answered-count'].textContent = `${answered}/${TOTAL}`;
         renderHudMilestones();
         renderMaps();
     }
@@ -471,7 +473,7 @@
 
     function renderCheckbox(question) {
         const answer = Array.isArray(answerFor(question)) ? answerFor(question) : [];
-        return `<fieldset><legend class="sr-only">${escapeHtml(question.q)} — حتى ${question.max} اختيارات</legend><div class="selection-limit"><span>اختر حتى ${question.max}: <strong id="selection-count-${question.id}" dir="ltr">${answer.length} / ${question.max}</strong></span><span class="selection-limit__dots" id="selection-dots-${question.id}" aria-hidden="true">${selectionDots(question, answer.length)}</span></div><div class="answer-options${question.options.every(option => option.length <= 34) ? ' answer-options--two' : ''}">${question.options.map((option, index) => answerChoice(question, option, index, true)).join('')}</div>${renderOther(question)}</fieldset>`;
+        return `<fieldset><legend class="sr-only">${escapeHtml(question.q)} — حتى ${question.max} اختيارات</legend><div class="selection-limit"><span>اختر حتى ${question.max} · المختار: <strong id="selection-count-${question.id}">${answer.length} من ${question.max}</strong></span><span class="selection-limit__dots" id="selection-dots-${question.id}" aria-hidden="true">${selectionDots(question, answer.length)}</span></div><div class="answer-options${question.options.every(option => option.length <= 34) ? ' answer-options--two' : ''}">${question.options.map((option, index) => answerChoice(question, option, index, true)).join('')}</div>${renderOther(question)}</fieldset>`;
     }
 
     function renderScale(question) {
@@ -510,7 +512,7 @@
     function guideLine(question) {
         const first = question.sectionPosition === 0;
         const last = question.sectionPosition === question.sectionLength - 1;
-        if (question.id === 1) return 'أهلاً! ثلاثة أسئلة تمهيدية ثم ننطلق.';
+        if (question.sectionIndex === 0 && first) return 'أهلاً! سؤالان تمهيديان ثم ننطلق.';
         if (first && question.sectionIndex === 6) return 'تجاوزت منتصف الطريق، شكراً لوقتك!';
         if (first && question.sectionIndex === 9) return 'محطتان فقط وتكتمل الرحلة!';
         if (first && question.sectionIndex === 10) return 'المحطة الأخيرة… أحسنت المرافقة!';
@@ -645,7 +647,7 @@
         const stationMinutes = question.sectionLength <= 3 ? '≈ دقيقة ونصف' : '≈ دقيقتان';
         const positionText = question.sectionIndex === 0 ? `سؤال تمهيدي ${question.sectionPosition + 1} من ${question.sectionLength}` : `السؤال ${question.sectionPosition + 1} من ${question.sectionLength} في هذه المحطة`;
         elements['question-position'].textContent = question.sectionPosition === 0 ? `${positionText} · ${stationMinutes}` : positionText;
-        elements['question-number'].textContent = `س${pad(question.id)}`;
+        elements['question-number'].textContent = `س${displayNumber(question)}`;
         elements['question-title'].textContent = question.q;
         elements['question-help'].textContent = question.hint || '';
         elements['question-help'].hidden = !question.hint;
@@ -672,7 +674,7 @@
         updateProgress();
         saveDraft();
         if (options.focus !== false) focusAfterRender(elements['question-title']);
-        announce(`السؤال ${question.id} من 40، ${section.name}.`);
+        announce(`السؤال ${displayNumber(question)} من ${TOTAL}، ${section.name}.`);
     }
 
     function sectionIndexLabel(sectionIndex) {
@@ -762,7 +764,7 @@
                 : 'زرت المحطات العشر. بقيت لك مراجعة هادئة قبل أن تقرر إرسال الإجابات إلى الجمعية.';
         const answered = answeredInSection(sectionIndex);
         const total = questionsForSection(sectionIndex).length;
-        elements['mission-complete-stats'].innerHTML = `<div><strong dir="ltr">${answered}/${total}</strong><span>إجابات في هذه المحطة</span></div><div><strong dir="ltr">${countAnswered()}/40</strong><span>إجابات في الرحلة</span></div><div><strong dir="ltr">${state.completedMissions.length}/10</strong><span>طوابع في جوازك</span></div>`;
+        elements['mission-complete-stats'].innerHTML = `<div><strong dir="ltr">${answered}/${total}</strong><span>إجابات في هذه المحطة</span></div><div><strong dir="ltr">${countAnswered()}/${TOTAL}</strong><span>إجابات في الرحلة</span></div><div><strong dir="ltr">${state.completedMissions.length}/10</strong><span>طوابع في جوازك</span></div>`;
         elements['mission-progress-collection'].innerHTML = miniStamps(sectionIndex);
         const continueButton = elements['mission-complete'].querySelector('[data-action="continue-after-mission"]');
         if (continueButton) continueButton.innerHTML = sectionIndex >= 10 ? 'مراجعة الجواز والإرسال <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>' : `متابعة إلى ${sectionIndex === 0 ? 'المحطة الأولى' : sections[Math.min(sectionIndex + 1, 10)].name} <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>`;
@@ -835,7 +837,7 @@
             if (!visibleQuestions.length) return '';
             const answers = visibleQuestions.map(question => {
                 const answered = isAnswered(question);
-                return `<div class="review-answer"><span class="review-answer__number">س${pad(question.id)}</span><div><strong>${escapeHtml(question.q)}</strong><p class="${answered ? '' : 'is-empty'}">${escapeHtml(formatAnswer(question))}</p></div><button type="button" data-edit-question="${question.id}">تعديل</button></div>`;
+                return `<div class="review-answer"><span class="review-answer__number">س${displayNumber(question)}</span><div><strong>${escapeHtml(question.q)}</strong><p class="${answered ? '' : 'is-empty'}">${escapeHtml(formatAnswer(question))}</p></div><button type="button" data-edit-question="${question.id}">تعديل</button></div>`;
             }).join('');
             const open = sectionIndex === 0 || sectionAnswered < section.questions.length || unansweredOnly;
             return `<details class="review-section"${open ? ' open' : ''}><summary class="review-section__heading"><span><h3>${escapeHtml(section.name)} · ${escapeHtml(section.title)}</h3><small>${sectionAnswered === section.questions.length ? 'تمت الإجابة عن جميع أسئلة المحطة' : `${section.questions.length - sectionAnswered} أسئلة متروكة اختيارياً`}</small></span><strong><bdi dir="ltr">${sectionAnswered} / ${section.questions.length}</bdi><i aria-hidden="true"></i></strong></summary><div class="review-section__answers">${answers}</div></details>`;
@@ -861,9 +863,9 @@
                     : 'يمكنك تعديل أي سؤال. الأسئلة غير المجاب عنها ستبقى فارغة، وهذا مقبول تماماً.';
         }
         elements['review-answered-count'].textContent = String(answered);
-        elements['review-answered-count'].parentElement?.style.setProperty('--score', String(Math.round((answered / 40) * 100)));
-        if (elements['review-dashboard-answered']) elements['review-dashboard-answered'].textContent = `${answered} / 40`;
-        if (elements['review-unanswered-count']) elements['review-unanswered-count'].textContent = String(40 - answered);
+        elements['review-answered-count'].parentElement?.style.setProperty('--score', String(Math.round((answered / TOTAL) * 100)));
+        if (elements['review-dashboard-answered']) elements['review-dashboard-answered'].textContent = `${answered} / ${TOTAL}`;
+        if (elements['review-unanswered-count']) elements['review-unanswered-count'].textContent = String(TOTAL - answered);
         if (elements['review-mission-count']) elements['review-mission-count'].textContent = `${state.completedMissions.length} / 10`;
         if (elements['review-stamps']) elements['review-stamps'].innerHTML = miniStamps(-1);
         elements['submission-status'].textContent = '';
@@ -874,7 +876,7 @@
             setSubmissionStatus('يمكنك متابعة المراجعة. سنعيد محاولة تجهيز الإرسال عند الضغط على زر الإرسال.', '');
         });
         focusAfterRender(elements['review-title']);
-        announce(`مراجعة الإجابات. أجبت عن ${answered} من 40 سؤالاً.`);
+        announce(`مراجعة الإجابات. أجبت عن ${answered} من ${TOTAL} سؤالاً.`);
     }
 
     function editQuestion(questionId) {
@@ -917,7 +919,7 @@
         if (question.type === 'checkbox') {
             const count = Array.isArray(answerFor(question)) ? answerFor(question).length : 0;
             const counter = document.getElementById(`selection-count-${question.id}`);
-            if (counter) counter.textContent = `${count} / ${question.max}`;
+            if (counter) counter.textContent = `${count} من ${question.max}`;
             const dots = document.getElementById(`selection-dots-${question.id}`);
             if (dots) dots.innerHTML = selectionDots(question, count);
         }
@@ -1208,7 +1210,7 @@
         if (!elements['draft-summary']) return;
         const answered = countAnswered();
         const section = sections[currentSectionIndex()];
-        elements['draft-summary'].textContent = `${answered} من 40 إجابة · ${section?.name || 'بوابة الانطلاق'} · محفوظة في جلسة علامة التبويب الحالية`;
+        elements['draft-summary'].textContent = `${answered} من ${TOTAL} إجابة · ${section?.name || 'بوابة الانطلاق'} · محفوظة في جلسة علامة التبويب الحالية`;
     }
 
     function updateHeroStartButton(hasDraft) {

@@ -83,11 +83,11 @@ $rejects = static function (callable $operation, string $code, string $message, 
 };
 
 $responses = array();
-for ($id = 1; $id <= 40; $id++) {
-    $responses['q' . $id] = null;
+foreach (array_keys(evaluation_question_schema()) as $questionId) {
+    $responses[$questionId] = null;
 }
-$responses['q1'] = 'المشاركة المباشرة والمتابعة معاً.';
-$responses['q4'] = '5';
+$responses['q2'] = 'اطلاع متوسط على بعض الأعمال.';
+$responses['q4'] = 'نعم.';
 $responses['q7'] = 'تجربة مفيدة دون ذكر أي اسم.';
 $responses['q18'] = array('مجموعات واتساب.', 'قناة أخرى.');
 $responses['q37'] = array('تطوير الحكامة والتنظيم الداخلي.', 'تحسين التواصل والإعلام والتوثيق.');
@@ -101,11 +101,11 @@ $validPayload = array(
 
 $validated = evaluation_validate_payload($validPayload);
 $assert($validated['answered_count'] === 5, 'optional answers are counted after strict normalization');
-$assert(count($validated['responses']) === 40, 'all q1 through q40 are normalized');
+$assert(count($validated['responses']) === 39, 'all 39 questions are normalized');
 $assert($validated['response_id'] === $validPayload['response_id'], 'valid UUIDv4 response ID is normalized');
 $emptyPayload = array('survey_version' => evaluation_survey_version(), 'response_id' => '928d71d3-04e7-4c86-b3ca-32fb783b9baa', 'responses' => array(), 'website' => '');
 $emptyValidated = evaluation_validate_payload($emptyPayload);
-$assert($emptyValidated['answered_count'] === 0 && count($emptyValidated['responses']) === 40, 'all questions can be skipped');
+$assert($emptyValidated['answered_count'] === 0 && count($emptyValidated['responses']) === 39, 'all questions can be skipped');
 $created = evaluation_submit_idempotently($validated);
 $record = $created['record'];
 $assert($created['idempotent_replay'] === false, 'first use of a response ID creates a record');
@@ -132,7 +132,7 @@ $assert($replayed['record']['submission_id'] === $record['submission_id'], 'idem
 $assert($beforeCreateCalled === false && count(evaluation_response_files()) === 1, 'idempotent replay resolves before rate limiting and creates no duplicate');
 
 $changedReplayPayload = $validPayload;
-$changedReplayPayload['responses']['q4'] = '4';
+$changedReplayPayload['responses']['q4'] = 'لا.';
 $rejects(static fn() => evaluation_submit_idempotently(evaluation_validate_payload($changedReplayPayload)), 'response_id_conflict', 'same response ID with different normalized answers conflicts', 409);
 $assert(count(evaluation_response_files()) === 1, 'conflicting replay does not modify the original response');
 
@@ -145,9 +145,9 @@ $tooMany['responses']['q18'] = array('مجموعات واتساب.', 'البري
 $rejects(static fn() => evaluation_validate_payload($tooMany), 'too_many_choices', 'q18 maximum is enforced');
 $invalidChoice = $validPayload;
 $invalidChoice['responses']['q4'] = '6';
-$rejects(static fn() => evaluation_validate_payload($invalidChoice), 'invalid_choice', 'scale values are allowlisted');
+$rejects(static fn() => evaluation_validate_payload($invalidChoice), 'invalid_choice', 'choice values are allowlisted');
 $unknownQuestion = $validPayload;
-$unknownQuestion['responses']['q41'] = 'unexpected';
+$unknownQuestion['responses']['q1'] = 'unexpected';
 $rejects(static fn() => evaluation_validate_payload($unknownQuestion), 'unknown_question', 'unknown questions are rejected');
 $longText = $validPayload;
 $longText['responses']['q7'] = str_repeat('x', 4001);

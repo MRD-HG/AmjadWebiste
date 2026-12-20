@@ -78,7 +78,7 @@
                     <h1 id="evaluation-title">رحلة أمجاد<span>عشر محطات… وطابع في كل محطة</span></h1>
                     <p class="eval-lobby__lead">رافق «أصيل» عبر عشر محطات قصيرة، وأجب بما عايشته فعلاً. كل الأسئلة اختيارية ومجهولة، ولا توجد إجابة صحيحة أو خاطئة.</p>
                     <ul class="eval-lobby__facts" aria-label="معلومات عن الرحلة">
-                        <li><i class="fa-solid fa-circle-question" aria-hidden="true"></i><strong>40</strong> سؤالاً اختيارياً</li>
+                        <li><i class="fa-solid fa-circle-question" aria-hidden="true"></i><strong>39</strong> سؤالاً اختيارياً</li>
                         <li><i class="fa-solid fa-stamp" aria-hidden="true"></i><strong>10</strong> طوابع للجمع</li>
                         <li><i class="fa-regular fa-clock" aria-hidden="true"></i><strong dir="ltr">12–18</strong> دقيقة</li>
                     </ul>
@@ -140,14 +140,14 @@
                 <a class="game-hud__brand" href="index.html" aria-label="جمعية أمجاد — الرئيسية"><img src="images/logoamjad.png" alt=""></a>
                 <span class="sr-only" id="current-mission-title">بوابة الانطلاق</span>
                 <div class="game-hud__road">
-                    <span class="game-hud__label" id="hud-progress-label" aria-hidden="true">السؤال 1 من 40</span>
-                    <div class="game-hud__track" role="progressbar" aria-label="تقدم الرحلة" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="journey-progress-track">
+                    <span class="game-hud__label" id="hud-progress-label" aria-hidden="true">السؤال 1 من 39</span>
+                    <div class="game-hud__track" role="progressbar" aria-label="تقدم الرحلة" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" id="journey-progress-track">
                         <span class="game-hud__fill" id="journey-progress-fill"></span>
                     </div>
                     <img class="game-hud__runner" id="hud-runner" src="images/asil-avatar.webp" alt="" width="40" height="40">
                 </div>
                 <span class="game-hud__pill" title="الطوابع المحصلة"><i class="fa-solid fa-stamp" aria-hidden="true"></i><b id="hud-stamps" dir="ltr">0/10</b><span class="sr-only">طوابع</span></span>
-                <button class="journey-toolbar__review" type="button" data-action="show-review"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>المراجعة</span><strong id="toolbar-answered-count" dir="ltr">0/40</strong></button>
+                <button class="journey-toolbar__review" type="button" data-action="show-review"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>المراجعة</span><strong id="toolbar-answered-count" dir="ltr">0/39</strong></button>
                 <button class="icon-button journey-toolbar__close" type="button" data-action="close-journey" aria-label="إيقاف الرحلة مؤقتاً والعودة إلى الخريطة" title="إيقاف مؤقت"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
             </header>
 
@@ -160,7 +160,7 @@
                         <button type="button" class="icon-button passport__close" data-action="toggle-missions" aria-label="إغلاق جواز الرحلة"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                     </div>
                     <div class="passport__progress">
-                        <div class="passport__progress-labels"><span id="journey-progress-label">السؤال 1 من 40</span><strong id="journey-progress-percent">0%</strong></div>
+                        <div class="passport__progress-labels"><span id="journey-progress-label">السؤال 1 من 39</span><strong id="journey-progress-percent">0%</strong></div>
                         <div class="passport__bar" aria-hidden="true"><span id="passport-progress-fill"></span></div>
                         <p><span id="answered-count">0</span> إجابة محفوظة مؤقتاً · يمكن تجاوز أي سؤال</p>
                     </div>
@@ -170,7 +170,7 @@
                         <span class="game-switch__track" aria-hidden="true"></span>
                         <span class="game-switch__label">انتقال تلقائي بعد الاختيار</span>
                     </label>
-                    <button type="button" class="sidebar-review" data-action="show-review"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>مراجعة الإجابات والإرسال</span><strong id="sidebar-answered-count" dir="ltr">0/40</strong></button>
+                    <button type="button" class="sidebar-review" data-action="show-review"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>مراجعة الإجابات والإرسال</span><strong id="sidebar-answered-count" dir="ltr">0/39</strong></button>
                     <p class="session-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> المسودة تبقى في علامة التبويب هذه فقط حتى ترسلها أو تمسحها.</p>
                     <button class="sidebar-clear" type="button" data-action="clear-draft"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> مسح المسودة من هذا التبويب</button>
                 </aside>
@@ -231,7 +231,7 @@
                     <section class="review-screen" id="review-screen" hidden aria-labelledby="review-title">
                         <header class="review-screen__header">
                             <div><span>المحطة الأخيرة</span><h2 id="review-title" tabindex="-1">راجع جواز رحلتك قبل الإرسال</h2><p id="review-subtitle">يمكنك تعديل أي سؤال. الأسئلة غير المجاب عنها ستبقى فارغة، وهذا مقبول تماماً.</p></div>
-                            <div class="review-score"><strong id="review-answered-count">0</strong><span>من 40 سؤالاً</span></div>
+                            <div class="review-score"><strong id="review-answered-count">0</strong><span>من 39 سؤالاً</span></div>
                         </header>
                         <div class="review-stamps" id="review-stamps" aria-label="الطوابع المحصلة"></div>
                         <div class="review-filter"><button type="button" data-action="first-unanswered"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> أول سؤال غير مجاب</button><label><input type="checkbox" id="review-unanswered-only"> عرض الأسئلة غير المجاب عنها فقط</label></div>
@@ -329,7 +329,7 @@
     </div>
     <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
     <div class="evaluation-toast" id="evaluation-toast" role="status" aria-live="polite"></div>
-    <script src="js/evaluation-data.js"></script>
-    <script src="js/evaluation.js"></script>
+    <script src="js/evaluation-data.js?v=2"></script>
+    <script src="js/evaluation.js?v=2"></script>
 </body>
 </html>

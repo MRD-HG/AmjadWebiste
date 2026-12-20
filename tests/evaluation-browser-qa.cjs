@@ -135,7 +135,7 @@ async function layoutAudit(browser, viewport) {
   assert(await page.locator('#journey-sidebar.is-open').isVisible(), `${viewport.name}: passport drawer did not open`);
   assert(await page.locator('#compact-mission-map .mission-tile').count() === 10, `${viewport.name}: journey has no direct mission navigation`);
   await page.locator('#compact-mission-map [data-mission-section="1"]').click();
-  assert((await page.locator('#question-number').textContent()).trim() === 'س04', `${viewport.name}: passport navigation did not open its axis`);
+  assert((await page.locator('#question-number').textContent()).trim() === 'س03', `${viewport.name}: passport navigation did not open its axis`);
   assert(!await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1), `${viewport.name}: focused journey has horizontal overflow`);
   await page.screenshot({ path: path.join(artifactDirectory, `${viewport.name}-journey.png`), fullPage: false });
   assert(pageErrors.length === 0, `${viewport.name}: page errors: ${pageErrors.join(' | ')}`);
@@ -173,12 +173,12 @@ async function functionalAudit(browser) {
     }, {})
   }));
   assert(schema.sections === 11, 'Survey must have a briefing plus ten axes');
-  assert(schema.questions === 40 && new Set(schema.ids).size === 40 && schema.ids.every((id, index) => id === index + 1), 'Survey must expose unique sequential Q1-Q40');
-  assert(schema.types.scale === 22 && schema.types.radio === 11 && schema.types.checkbox === 2 && schema.types.text === 5, 'Survey question-type inventory changed');
+  assert(schema.questions === 39 && new Set(schema.ids).size === 39 && !schema.ids.includes(1) && schema.ids.every((id, index) => index === 0 || id > schema.ids[index - 1]), 'Survey must expose 39 unique ordered questions without Q1');
+  assert(!schema.types.scale && schema.types.radio === 25 && schema.types.checkbox === 9 && schema.types.text === 5, 'Survey question-type inventory changed');
 
   await page.locator('[data-action="start-journey"]').click();
   await page.locator('#question-title').waitFor();
-  assert((await page.locator('#question-title').textContent()).includes('المصدر الأساسي'), 'Journey did not start on Q1');
+  assert((await page.locator('#question-title').textContent()).includes('مستوى اطلاعك'), 'Journey did not start on the first question');
   assert(await page.locator('#answer-area fieldset').count() === 1, 'Radio question lacks fieldset grouping');
   await page.locator('#answer-area input[type="radio"]').first().check();
   assert(await page.evaluate(() => Boolean(sessionStorage.getItem('amjad_evaluation_draft_v2'))), 'Versioned draft was not saved in sessionStorage');
@@ -190,28 +190,29 @@ async function functionalAudit(browser) {
   await page.reload({ waitUntil: 'domcontentloaded' });
   assert(await page.locator('#draft-resume:not([hidden])').isVisible(), 'Reload did not offer to resume the tab draft');
   await page.locator('#draft-resume [data-action="resume-draft"]').click();
-  assert(await page.locator('#answer-area input[type="radio"]:checked').count() === 1, 'Q1 answer was not restored after reload');
+  assert(await page.locator('#answer-area input[type="radio"]:checked').count() === 1, 'First answer was not restored after reload');
   assert(await page.evaluate(() => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(JSON.parse(sessionStorage.getItem('amjad_evaluation_draft_v2')).responseId)), 'Draft lacks a stable UUIDv4 response reference');
 
   await openPassport(page);
   await page.locator('#compact-mission-map [data-mission-section="1"]').click();
-  assert((await page.locator('#question-number').textContent()).trim() === 'س04', 'Mission map did not navigate to Q4');
-  await page.locator('#answer-area input[value="4"]').check();
+  assert((await page.locator('#question-number').textContent()).trim() === 'س03', 'Mission map did not navigate to station one');
+  await page.locator('#auto-advance-toggle').evaluate(input => { if (input.checked) input.click(); });
+  await page.locator('#answer-area input[value="نعم."]').check();
   await page.locator('[data-action="next-question"]').click();
-  await page.locator('#answer-area input[value="3"]').check();
+  await page.locator('#answer-area input[value="لا."]').check();
   await page.locator('[data-action="next-question"]').click();
   await page.locator('[data-action="skip-question"]').click();
   await page.locator('#answer-area textarea').fill('تجربة مفيدة من دون ذكر أسماء.');
   await page.locator('[data-action="next-question"]').click();
-  assert((await page.locator('#question-number').textContent()).trim() === 'س08', 'Ordinary mission completion should continue without a blocking celebration');
+  assert((await page.locator('#question-number').textContent()).trim() === 'س07', 'Ordinary mission completion should continue without a blocking celebration');
   assert(await page.locator('#compact-mission-map [data-mission-section="1"]').getAttribute('class').then(value => value.includes('is-complete')), 'Completed mission did not update the useful 3D map');
 
   await openPassport(page);
   await page.locator('#compact-mission-map [data-mission-section="4"]').click();
-  assert((await page.locator('#question-number').textContent()).trim() === 'س16', 'Direct mission navigation did not open axis four');
+  assert((await page.locator('#question-number').textContent()).trim() === 'س15', 'Direct mission navigation did not open axis four');
   await page.locator('[data-action="skip-question"]').click();
   await page.locator('[data-action="skip-question"]').click();
-  assert((await page.locator('#question-number').textContent()).trim() === 'س18', 'Axis four did not reach Q18');
+  assert((await page.locator('#question-number').textContent()).trim() === 'س17', 'Axis four did not reach the channels question');
   const checkboxes = page.locator('#answer-area input[type="checkbox"]');
   await checkboxes.nth(0).check();
   await checkboxes.nth(1).check();
@@ -220,9 +221,9 @@ async function functionalAudit(browser) {
   assert(await page.locator('#evaluation-toast.is-visible').isVisible(), 'Q18 limit did not announce feedback');
 
   await page.locator('.journey-toolbar__review').click();
-  assert(await page.locator('.review-answer').count() === 40, 'Review does not contain all 40 questions');
+  assert(await page.locator('.review-answer').count() === 39, 'Review does not contain all 39 questions');
   await page.locator('#review-unanswered-only').check();
-  assert(await page.locator('.review-answer').count() < 40, 'Unanswered-only review filter did not reduce the review list');
+  assert(await page.locator('.review-answer').count() < 39, 'Unanswered-only review filter did not reduce the review list');
   await page.locator('#review-unanswered-only').uncheck();
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.locator('#draft-resume [data-action="resume-draft"]').click();
@@ -271,12 +272,13 @@ async function gameAudit(browser) {
   assert((await page.locator('#question-number').textContent()).trim() === 'س02', 'Auto-advance toggle did not stop automatic navigation');
   assert(await page.locator('#answer-area input[type="radio"]:checked').count() === 1, 'Number-key shortcut did not select an option');
   await page.keyboard.press('Enter');
-  assert((await page.locator('#question-number').textContent()).trim() === 'س03', 'Enter shortcut did not move to the next question');
+  assert(await page.locator('#mission-complete').isVisible(), 'Enter shortcut did not finish the opening station');
+  await page.locator('[data-action="continue-after-mission"]').click();
   await openPassport(page);
   await page.locator('#compact-mission-map [data-mission-section="2"]').click();
   for (let step = 0; step < 4; step += 1) await page.locator('[data-action="skip-question"]').click();
   assert(await page.locator('#stamp-burst.is-visible').isVisible(), 'Finishing a station did not show its non-blocking stamp');
-  assert((await page.locator('#question-number').textContent()).trim() === 'س12', 'Stamp celebration blocked the journey');
+  assert((await page.locator('#question-number').textContent()).trim() === 'س11', 'Stamp celebration blocked the journey');
   assert((await page.locator('#hud-stamps').textContent()).trim() === '1/10', 'HUD stamp counter did not update');
   assert(pageErrors.length === 0, `Game flow page errors: ${pageErrors.join(' | ')}`);
   await context.close();
