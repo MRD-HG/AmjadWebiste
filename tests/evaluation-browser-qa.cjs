@@ -288,7 +288,7 @@ async function homepageNavigationAudit(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ar-MA' });
   const page = await context.newPage();
   await page.goto(`${baseUrl}/index.html`, { waitUntil: 'domcontentloaded' });
-  assert(await page.locator('.evaluation-invite a[href="evaluation.html"]').isVisible(), 'Homepage evaluation invitation is missing');
+  assert(await page.locator('.evaluation-invite').count() === 0, 'Homepage evaluation banner should stay removed');
   await page.locator('button[onclick*="toggleMobileMenu"]').click();
   assert(await page.locator('.mobile-menu a[href="evaluation.html"]').isVisible(), 'Homepage mobile navbar lacks the evaluation link');
   assert(!await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1), 'Homepage gained horizontal overflow after navbar integration');
