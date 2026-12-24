@@ -1,0 +1,217 @@
+/* ==========================================================================
+   «الزكاة وأوقات الصلاة» — Moroccan look
+   Zellige star pattern, horseshoe arches, gold tile borders, 8-point stars.
+   Style only: every id/class used by js/islamic-tools.js is untouched.
+   ========================================================================== */
+.islamic-tools {
+    --mz-forest: #123f34;
+    --mz-green: #0d7658;
+    --mz-gold: #c9a24f;
+    --mz-gold-deep: #a97c22;
+    --mz-gold-soft: #fbf1d9;
+    --mz-burgundy: #861f47;
+    --mz-sand: #f6efe2;
+    --mz-ink: #1f2c27;
+    --mz-muted: #6a716c;
+    --mz-line: #e7dcc6;
+    --mz-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23a97c22' stroke-opacity='.16' stroke-width='1.1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 0l10 10M72 0L62 10M0 72l10-10M72 72L62 62M36 0v6M36 66v6M0 36h6M66 36h6'/%3E%3C/g%3E%3C/svg%3E");
+    --mz-zellige-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f3d99b' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+    --mz-border: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Cpath d='M0 5L5 0h8l5 5-5 5H5z' fill='%23123f34'/%3E%3Cpath d='M18 5l5-5h8l5 5-5 5h-8z' fill='%230d7658'/%3E%3Ccircle cx='18' cy='5' r='2.2' fill='%23c9a24f'/%3E%3Ccircle cx='0' cy='5' r='2.2' fill='%23861f47'/%3E%3Ccircle cx='36' cy='5' r='2.2' fill='%23861f47'/%3E%3C/svg%3E");
+    --mz-star: polygon(50% 0%, 61% 22%, 85% 15%, 78% 39%, 100% 50%, 78% 61%, 85% 85%, 61% 78%, 50% 100%, 39% 78%, 15% 85%, 22% 61%, 0% 50%, 22% 39%, 15% 15%, 39% 22%);
+
+    position: relative;
+    border-block: 0;
+    background-color: var(--mz-sand);
+    background-image: var(--mz-zellige), linear-gradient(180deg, #f8f2e7, #f2e9d8);
+    background-size: 72px 72px, auto;
+}
+/* zellige border strips at the top and bottom of the section */
+.islamic-tools::before,
+.islamic-tools::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 10px;
+    background: var(--mz-border) repeat-x center / 36px 10px;
+    opacity: .9;
+}
+.islamic-tools::before { top: 0; }
+.islamic-tools::after { bottom: 0; }
+
+/* ---------------------------------------------------------------- Intro */
+.islamic-tools .islamic-tools__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--mz-burgundy);
+    letter-spacing: 0;
+}
+.islamic-tools .islamic-tools__eyebrow::before,
+.islamic-tools .islamic-tools__eyebrow::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--mz-gold);
+    clip-path: var(--mz-star);
+}
+.islamic-tools .islamic-tools__intro h2 { color: var(--mz-ink); }
+/* ornamental divider: line · star · line */
+.islamic-tools .islamic-tools__intro h2::after {
+    content: "";
+    display: block;
+    width: 168px;
+    height: 18px;
+    margin: .75rem auto 0;
+    background:
+        linear-gradient(var(--mz-gold), var(--mz-gold)) left center / 62px 2px no-repeat,
+        linear-gradient(var(--mz-gold), var(--mz-gold)) right center / 62px 2px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c9a24f'%3E%3Crect x='10' y='10' width='20' height='20'/%3E%3Crect x='10' y='10' width='20' height='20' transform='rotate(45 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23861f47'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
+}
+
+/* ---------------------------------------------------------------- Cards */
+.islamic-tools .islamic-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--mz-line);
+    border-radius: 26px;
+    padding-top: calc(clamp(1rem, 3vw, 1.6rem) + 10px);
+    background: #fffdf8;
+    box-shadow: 0 0 0 6px rgba(255, 253, 248, .7), 0 0 0 7px var(--mz-line), 0 22px 48px rgba(80, 60, 20, .10);
+}
+/* tile band along the top of each card */
+.islamic-tools .islamic-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: var(--mz-border) repeat-x center / 36px 10px;
+}
+.islamic-tools .islamic-card__header { border-bottom: 1px dashed var(--mz-line); }
+.islamic-tools .islamic-card__number {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    margin-bottom: .45rem;
+    color: #fff;
+    background: var(--mz-gold-deep);
+    clip-path: var(--mz-star);
+    font-size: .66rem;
+}
+.islamic-tools .islamic-card__header h3 { color: var(--mz-ink); }
+/* icon inside a horseshoe arch */
+.islamic-tools .islamic-card__header > i {
+    width: 54px;
+    height: 64px;
+    border: 2px solid var(--mz-gold);
+    border-radius: 999px 999px 12px 12px;
+    color: var(--mz-gold-soft);
+    background: var(--mz-forest) var(--mz-zellige-light) center / 28px;
+    box-shadow: inset 0 0 0 3px var(--mz-forest), inset 0 0 0 4px rgba(243, 217, 155, .5);
+    font-size: 1.25rem;
+}
+
+/* --------------------------------------------------------- Prayer times */
+.islamic-tools .prayer-controls select,
+.islamic-tools .money-input input {
+    border-color: var(--mz-line);
+    border-radius: 14px;
+    background: #fff;
+}
+.islamic-tools .prayer-controls select:focus,
+.islamic-tools .money-input input:focus { border-color: var(--mz-green); box-shadow: 0 0 0 4px rgba(13, 118, 88, .12); }
+.islamic-tools .prayer-refresh,
+.islamic-tools .zakat-compute {
+    border-radius: 14px;
+    color: #fff;
+    background: var(--mz-forest) var(--mz-zellige-light) center / 40px;
+    box-shadow: inset 0 0 0 1px rgba(243, 217, 155, .35), 0 10px 22px rgba(18, 63, 52, .2);
+    font-weight: 800;
+}
+.islamic-tools .prayer-refresh:hover,
+.islamic-tools .zakat-compute:hover { background-color: #0a2e26; }
+.islamic-tools .zakat-compute { min-height: 52px; }
+
+.islamic-tools .prayer-date-row { border: 1px solid var(--mz-line); border-radius: 16px; background: #fbf7ee; }
+.islamic-tools .next-prayer {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 1.1rem 1.2rem;
+    background: var(--mz-zellige-light) center / 56px, linear-gradient(120deg, #0a2e26, #123f34 55%, #0d5a45);
+    box-shadow: inset 0 0 0 1px rgba(243, 217, 155, .3);
+}
+.islamic-tools .next-prayer::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 42%;
+    top: 50%;
+    width: 34px;
+    height: 34px;
+    background: rgba(243, 217, 155, .22);
+    clip-path: var(--mz-star);
+    transform: translateY(-50%);
+}
+.islamic-tools .next-prayer strong { font-size: 1.45rem; }
+.islamic-tools .next-prayer__countdown strong { color: #f3d99b; font-size: 1.6rem; }
+
+.islamic-tools .prayer-grid { gap: .55rem; }
+/* each prayer as a small arch window */
+.islamic-tools .prayer-time {
+    position: relative;
+    padding: 1.05rem .4rem .7rem;
+    border: 1px solid var(--mz-line);
+    border-radius: 999px 999px 14px 14px;
+    background: linear-gradient(180deg, #fffaf0, #fbf3e3);
+}
+.islamic-tools .prayer-time::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background: var(--mz-gold);
+    clip-path: var(--mz-star);
+    opacity: .55;
+    transform: translateX(-50%);
+}
+.islamic-tools .prayer-time.is-next {
+    border-color: var(--mz-green);
+    background: linear-gradient(180deg, #e9f5ef, #d9eee4);
+    box-shadow: inset 0 0 0 1px var(--mz-green), 0 8px 18px rgba(13, 118, 88, .15);
+}
+.islamic-tools .prayer-time.is-next::before { background: var(--mz-burgundy); opacity: 1; }
+.islamic-tools .prayer-time__value { font-size: 1.08rem; }
+.islamic-tools .sunrise-row { border: 1px solid #ecd9a8; border-radius: 14px; background: var(--mz-gold-soft); }
+
+/* ------------------------------------------------------------- Zakat */
+.islamic-tools .zakat-step { border: 1px solid var(--mz-line); border-radius: 18px; background: #fbf7ee; }
+.islamic-tools .zakat-step legend > span,
+.islamic-tools .zakat-review > span {
+    width: 30px;
+    height: 30px;
+    border-radius: 0;
+    background: var(--mz-green);
+    clip-path: var(--mz-star);
+    font-size: .72rem;
+    font-weight: 800;
+}
+.islamic-tools .zakat-review { border: 1px solid #ecd9a8; border-radius: 18px; background: var(--mz-gold-soft); }
+.islamic-tools .zakat-review > span { background: var(--mz-gold-deep); }
+.islamic-tools .nisab-selector label > span { border-color: var(--mz-line); border-radius: 14px; }
+.islamic-tools .nisab-selector input:checked + span {
+    border-color: var(--mz-gold-deep);
+    background: linear-gradient(180deg, #fffaf0, var(--mz-gold-soft));
+    box-shadow: inset 0 0 0 1px var(--mz-gold-deep);
+}
+.islamic-tools .zakat-guidance { border-top: 1px dashed var(--mz-line); }
+.islamic-tools .zakat-guidance a { color: var(--mz-burgundy); }
+
+@media (max-width: 640px) {
+    .islamic-tools .islamic-card { box-shadow: 0 0 0 4px rgba(255, 253, 248, .7), 0 0 0 5px var(--mz-line), 0 16px 34px rgba(80, 60, 20, .10); }
+    .islamic-tools .islamic-card__header > i { width: 46px; height: 56px; font-size: 1.1rem; }
+    .islamic-tools .next-prayer::after { display: none; }
+    .islamic-tools .prayer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .islamic-tools .prayer-grid > .prayer-time { grid-column: auto !important; border-radius: 44px 44px 12px 12px / 34px 34px 12px 12px; padding-top: .95rem; }
+}
