@@ -172,3 +172,66 @@ body.rtl { color: var(--pg-ink); }
 
 /* keep the detail header clear of the fixed navbar + sticky section nav */
 .program-detail { scroll-margin-top: calc(var(--pg-nav-h) + 76px); }
+
+/* ==========================================================================
+   Smart eco-school — same language as the rest of the site
+   (white cards, mint surfaces, forest/gold accents, pattern CTA band)
+   ========================================================================== */
+.eco-school.section-padding { background: linear-gradient(180deg, #fff 0%, #f3f8f5 100%); }
+.eco-school .eco-school__status { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .25rem .8rem; color: #7a5a15; background: var(--pg-gold-soft); font-weight: 800; }
+.eco-school .eco-school__intro h2 { color: var(--pg-ink); font-weight: 800; }
+.eco-school .eco-school__summary { border-inline-start-color: var(--pg-gold) !important; }
+
+.eco-school .eco-school__experience { border: 1px solid var(--pg-line); border-radius: 28px; background: #fff; box-shadow: var(--pg-shadow); }
+
+/* visual */
+.eco-school .eco-visual__stage { border: 1px solid var(--pg-line); border-radius: 22px; background: radial-gradient(circle at 20% 15%, #ffffff 0, #f1f7f3 45%, #e2efe7 100%); }
+.eco-school .eco-visual__active { border: 1px solid var(--pg-line); border-radius: 16px; color: var(--pg-ink); background: rgba(255, 255, 255, .95); box-shadow: 0 12px 28px rgba(16, 63, 52, .12); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.eco-school .eco-visual__active > span { color: var(--pg-burgundy); }
+.eco-school .eco-visual__active strong { color: var(--pg-forest); }
+.eco-school .eco-visual__active small { color: var(--pg-muted); }
+.eco-school .eco-visual__label { border: 1px solid var(--pg-line); border-radius: 14px; background: #fff; box-shadow: 0 8px 20px rgba(16, 63, 52, .08); }
+.eco-school .eco-map-hotspot { border-color: var(--pg-green); color: var(--pg-green); background: #fff; box-shadow: 0 6px 14px rgba(16, 63, 52, .15); }
+.eco-school .eco-map-hotspot:hover,
+.eco-school .eco-map-hotspot.is-selected { border-color: #fff; color: #fff; background: var(--pg-forest); }
+.eco-school .eco-map-hotspot.is-selected::after { border-color: var(--pg-gold); }
+.eco-school .eco-visual__status { color: var(--pg-muted); }
+
+/* pillars list */
+.eco-school .eco-pillars { border: 1px solid var(--pg-line); border-radius: 22px; background: #fff; }
+.eco-school .eco-school__eyebrow { color: var(--pg-burgundy); font-weight: 800; }
+.eco-school .eco-pillars > h3 { color: var(--pg-ink); }
+.eco-school .eco-pillar-tab { min-height: 54px; border: 1px solid var(--pg-line); border-radius: 14px; color: var(--pg-ink); background: #fff; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.eco-school .eco-pillar-tab:hover { border-color: #a9d4c2; background: var(--pg-mint); }
+.eco-school .eco-pillar-tab > span { color: var(--pg-muted); }
+.eco-school .eco-pillar-tab > i { color: var(--pg-green); }
+.eco-school .eco-pillar-tab.is-selected { border-color: var(--pg-forest); color: #fff; background: var(--pg-forest); box-shadow: 0 10px 22px rgba(18, 63, 52, .18); }
+.eco-school .eco-pillar-tab.is-selected > span,
+.eco-school .eco-pillar-tab.is-selected > i { color: var(--pg-gold); }
+.eco-school .eco-pillar-detail { border: 0; border-inline-start: 4px solid var(--pg-gold); border-radius: 14px; background: var(--pg-mint); }
+.eco-school .eco-pillar-detail h4 { color: var(--pg-forest); }
+.eco-school .eco-pillar-detail p { color: #3f5a4e; }
+
+/* timeline */
+.eco-school .eco-timeline__steps li > span { border: 0; color: var(--pg-forest); background: var(--pg-gold-soft); box-shadow: 0 0 0 4px #fff, 0 0 0 5px #ecdcae; font-weight: 800; }
+.eco-school .eco-timeline__steps li:not(:last-child)::after { background: linear-gradient(180deg, var(--pg-gold), rgba(216, 176, 96, .15)); }
+.eco-school .eco-timeline__steps h4 { color: var(--pg-ink); }
+.eco-school .eco-timeline__heading h3 { color: var(--pg-ink); }
+
+/* CTA band — same pattern as the page headers */
+.eco-school .eco-school__cta {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 26px;
+    color: #fff;
+    background-color: #174f3b;
+    background-image: radial-gradient(circle at 10% 20%, rgba(216, 176, 96, .22), transparent 35%), linear-gradient(115deg, rgba(10, 46, 38, .95), rgba(13, 118, 88, .82)), url("../images/bg.png");
+    background-size: auto, auto, 480px;
+    box-shadow: var(--pg-shadow);
+}
+.eco-school .eco-school__cta h3 { color: #fff; }
+.eco-school .eco-school__cta p { color: rgba(255, 255, 255, .86); }
+.eco-school .eco-school__primary-action { min-height: 48px; border-radius: 14px; color: var(--pg-forest) !important; background: var(--pg-gold) !important; font-weight: 800; }
+.eco-school .eco-school__secondary-action { min-height: 48px; border: 1px solid rgba(255, 255, 255, .45) !important; border-radius: 14px; color: #fff !important; background: rgba(255, 255, 255, .08) !important; font-weight: 800; }
+.eco-school .eco-school__secondary-action:hover { background: rgba(255, 255, 255, .16) !important; }

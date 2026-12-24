@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Amjad site theme — one navbar and one page header for every page.
+   Loaded LAST on each page so it wins over the older per-page rules.
+   Palette: forest #123f34 · green #0d7658 · emerald #10b981 ·
+            burgundy #861f47 · gold #d8b060 · mint #eaf6f0
+   ========================================================================== */
+:root {
+    --am-forest: #123f34;
+    --am-forest-deep: #0a2e26;
+    --am-green: #0d7658;
+    --am-emerald: #10b981;
+    --am-burgundy: #861f47;
+    --am-gold: #d8b060;
+    --am-gold-soft: #fff5d9;
+    --am-mint: #eaf6f0;
+    --am-ink: #17322a;
+    --am-line: #e3ebe6;
+    --am-nav-h: 76px;
+    --am-ribbon: linear-gradient(270deg, var(--am-burgundy) 0 22%, var(--am-gold) 22% 30%, var(--am-green) 30% 100%);
+}
+
+/* ---------------------------------------------------------------- Navbar */
+.navbar,
+.evaluation-navbar {
+    background: rgba(255, 255, 255, .94) !important;
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--am-line);
+    box-shadow: none;
+    transition: box-shadow .25s ease, background .25s ease;
+}
+/* brand ribbon: burgundy · gold · green, same as the evaluation journey */
+.navbar::before,
+.evaluation-navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--am-ribbon);
+}
+.navbar.scrolled,
+.evaluation-navbar.is-scrolled { box-shadow: 0 10px 30px rgba(16, 63, 52, .08); }
+
+.navbar img[src*="logoamjad"] { height: 3rem; width: auto; transition: transform .2s ease; }
+.navbar a:has(> img[src*="logoamjad"]):hover img { transform: scale(1.03); }
+
+/* desktop links */
+.navbar .xl\:flex > a,
+.evaluation-navbar__links a {
+    position: relative;
+    border-radius: 10px;
+    padding: .45rem .7rem;
+    color: #2b3d36 !important;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .2s ease, background .2s ease;
+}
+.navbar .xl\:flex { gap: .15rem !important; }
+.navbar .xl\:flex > a:hover,
+.evaluation-navbar__links a:hover { color: var(--am-green) !important; background: var(--am-mint); }
+.navbar .xl\:flex > a.is-current,
+.evaluation-navbar__links a.is-current { color: var(--am-green) !important; font-weight: 800; }
+.navbar .xl\:flex > a.is-current::after,
+.evaluation-navbar__links a.is-current::after {
+    content: "";
+    position: absolute;
+    right: 50%;
+    bottom: -.2rem;
+    width: 1.4rem;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--am-gold);
+    transform: translateX(50%);
+}
+
+/* language switch as one pill group */
+.navbar .lang-btn,
+.evaluation-lang .lang-btn {
+    min-height: 34px;
+    border: 0;
+    border-radius: 999px !important;
+    padding: .2rem .75rem !important;
+    color: #4b5d55;
+    background: transparent;
+    font-size: .82rem;
+    font-weight: 700;
+}
+.navbar .lang-btn:hover,
+.evaluation-lang .lang-btn:hover { color: var(--am-green); background: var(--am-mint); }
+.navbar .lang-btn.active,
+.evaluation-lang .lang-btn.is-active { color: #fff !important; background: var(--am-forest) !important; }
+.navbar .flex.items-center.gap-3:has(> .lang-btn) { gap: .15rem; }
+.navbar .lang-btn:first-of-type { margin-inline-start: 0; }
+
+/* hamburger */
+.navbar button[onclick*="toggleMobileMenu"],
+.evaluation-menu-toggle {
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    margin-inline-start: .35rem;
+    border: 1px solid var(--am-line);
+    border-radius: 12px;
+    color: var(--am-forest) !important;
+    background: #fff;
+}
+@media (min-width: 1280px) { .navbar button[onclick*="toggleMobileMenu"], .evaluation-menu-toggle { display: none !important; } }
+
+/* mobile menu as a clean card */
+.navbar .mobile-menu:not(.hidden),
+.evaluation-mobile-nav:not([hidden]) {
+    margin-top: .75rem;
+    border: 1px solid var(--am-line);
+    border-radius: 18px;
+    padding: .5rem;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(16, 63, 52, .10);
+}
+.navbar .mobile-menu .flex-col { gap: .15rem; }
+.navbar .mobile-menu .flex-col > * { margin: 0 !important; }
+.navbar .mobile-menu a,
+.evaluation-mobile-nav a {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    border-radius: 12px;
+    padding: .5rem .9rem;
+    color: #2b3d36 !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+.navbar .mobile-menu a:hover,
+.evaluation-mobile-nav a:hover { color: var(--am-green) !important; background: var(--am-mint); }
+.navbar .mobile-menu a.is-current,
+.evaluation-mobile-nav a.is-current { color: var(--am-green) !important; background: var(--am-mint); font-weight: 800; box-shadow: inset -3px 0 0 var(--am-gold); }
+
+.navbar a:focus-visible,
+.navbar button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+/* ------------------------------------------------------- Page header (hero) */
+.about-hero,
+.services-hero,
+.news-hero,
+.shop-hero,
+.contact-hero,
+.programs-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 0 !important;
+    margin-top: 72px !important;
+    padding: clamp(3.25rem, 8vw, 5.75rem) 0 clamp(3rem, 7vw, 5rem);
+    border-radius: 0 0 clamp(22px, 4vw, 40px) clamp(22px, 4vw, 40px);
+    background-color: #174f3b !important;
+    background-image:
+        radial-gradient(circle at 8% 15%, rgba(216, 176, 96, .22), transparent 32%),
+        radial-gradient(circle at 92% 100%, rgba(16, 185, 129, .28), transparent 38%),
+        linear-gradient(115deg, rgba(10, 46, 38, .95) 0%, rgba(18, 63, 52, .88) 48%, rgba(13, 118, 88, .78) 100%),
+        url("../images/bg.png") !important;
+    background-size: auto, auto, auto, 520px !important;
+    background-position: center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat !important;
+    box-shadow: 0 18px 40px rgba(10, 46, 38, .14);
+}
+/* the old dark overlays and pseudo decorations are not needed any more */
+.about-hero > .absolute.inset-0,
+.services-hero > .absolute.inset-0,
+.news-hero > .absolute.inset-0,
+.shop-hero > .absolute.inset-0,
+.contact-hero > .absolute.inset-0,
+.programs-hero > .absolute.inset-0 { display: none !important; }
+.about-hero::before,
+.services-hero::before,
+.news-hero::before,
+.shop-hero::before,
+.contact-hero::before,
+.programs-hero::before { content: none !important; }
+
+/* slim brand ribbon along the bottom curve */
+.about-hero::after,
+.services-hero::after,
+.news-hero::after,
+.shop-hero::after,
+.contact-hero::after,
+.programs-hero::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: auto 12% 0 12% !important;
+    width: auto !important;
+    height: 4px !important;
+    border-radius: 4px 4px 0 0 !important;
+    background: var(--am-ribbon) !important;
+    filter: none !important;
+    opacity: .95;
+}
+
+/* shared typography */
+.about-hero h1,
+.services-hero h1,
+.news-hero h1,
+.shop-hero h1,
+.contact-hero h1,
+.programs-hero h1 {
+    margin: 0 0 .9rem !important;
+    color: #fff;
+    font-size: clamp(2.1rem, 5vw, 3.4rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -.01em;
+}
+.about-hero .text-center h1::after,
+.services-hero .text-center h1::after,
+.news-hero .text-center h1::after,
+.shop-hero .text-center h1::after,
+.contact-hero .text-center h1::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: .85rem auto 0;
+    border-radius: 4px;
+    background: var(--am-gold);
+}
+.about-hero p,
+.services-hero p,
+.news-hero p,
+.shop-hero p,
+.contact-hero p {
+    max-width: 40rem;
+    margin-inline: auto;
+    color: rgba(255, 255, 255, .88);
+    font-size: clamp(1.02rem, 2vw, 1.3rem) !important;
+    line-height: 1.9;
+}
+
+/* breadcrumb pill injected by main.js */
+.am-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    color: rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .08);
+    font-size: .82rem;
+    font-weight: 600;
+}
+.am-crumb a { color: #fde9b8; text-decoration: none; }
+.am-crumb a:hover { text-decoration: underline; }
+.am-crumb i { font-size: .6rem; opacity: .7; }
+
+@media (max-width: 1279px) { :root { --am-nav-h: 70px; } }
+@media (max-width: 640px) {
+    .about-hero p, .services-hero p, .news-hero p, .shop-hero p, .contact-hero p { padding-inline: .5rem; }
+    .navbar .lang-btn { padding: .2rem .55rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .navbar, .navbar img, .navbar a { transition: none !important; }
+}

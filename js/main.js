@@ -1,3 +1,37 @@
+// Shared navigation polish: mark the current page and add a breadcrumb to page headers.
+(function () {
+    const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    let currentKey = null;
+    let currentText = null;
+    document.querySelectorAll('.navbar a[href]').forEach((link) => {
+        if (link.querySelector('img')) return;
+        const href = (link.getAttribute('href') || '').toLowerCase();
+        if (href.includes('#') || href.split('/').pop() !== file) return;
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+        if (!currentKey) { currentKey = link.dataset.translate || null; currentText = link.textContent.trim(); }
+    });
+    const hero = document.querySelector('.about-hero, .services-hero, .news-hero, .shop-hero, .contact-hero');
+    const title = hero && hero.querySelector('h1');
+    if (!title || !currentText || hero.querySelector('.am-crumb')) return;
+    const crumb = document.createElement('nav');
+    crumb.className = 'am-crumb';
+    crumb.setAttribute('aria-label', 'مسار التصفح');
+    const home = document.createElement('a');
+    home.href = 'index.html';
+    home.dataset.translate = 'home';
+    home.textContent = 'الرئيسية';
+    const sep = document.createElement('i');
+    sep.className = 'fas fa-chevron-left';
+    sep.setAttribute('aria-hidden', 'true');
+    const here = document.createElement('span');
+    here.setAttribute('aria-current', 'page');
+    if (currentKey) here.dataset.translate = currentKey;
+    here.textContent = currentText;
+    crumb.append(home, sep, here);
+    title.before(crumb);
+}());
+
 ﻿// Amjad Association Website - Main JavaScript File
 
 // Language Management
