@@ -235,3 +235,70 @@ body.rtl { color: var(--pg-ink); }
 .eco-school .eco-school__primary-action { min-height: 48px; border-radius: 14px; color: var(--pg-forest) !important; background: var(--pg-gold) !important; font-weight: 800; }
 .eco-school .eco-school__secondary-action { min-height: 48px; border: 1px solid rgba(255, 255, 255, .45) !important; border-radius: 14px; color: #fff !important; background: rgba(255, 255, 255, .08) !important; font-weight: 800; }
 .eco-school .eco-school__secondary-action:hover { background: rgba(255, 255, 255, .16) !important; }
+
+/* ==========================================================================
+   Eco-school restructured: pillar cards → steps + contact box (no 3D model)
+   ========================================================================== */
+.eco-school .eco-pillars-block { margin-top: 2.25rem; }
+.eco-school .eco-pillars-block > .eco-school__eyebrow { margin: 0 0 1rem; }
+.eco-pillar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.eco-pillar-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    overflow: hidden;
+    border: 1px solid var(--pg-line);
+    border-radius: 22px;
+    padding: 1.5rem 1.25rem 1.35rem;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(16, 63, 52, .06);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.eco-pillar-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--card-accent, var(--pg-green)); }
+.eco-pillar-card:hover { transform: translateY(-4px); border-color: #a9d4c2; box-shadow: var(--pg-shadow); }
+.eco-pillar-card--green { --card-accent: var(--pg-green); --card-soft: var(--pg-mint); }
+.eco-pillar-card--digital { --card-accent: #2b6f8f; --card-soft: #e8f2f7; }
+.eco-pillar-card--clubs { --card-accent: var(--pg-burgundy); --card-soft: var(--pg-burgundy-soft); }
+.eco-pillar-card--community { --card-accent: var(--pg-gold-deep); --card-soft: var(--pg-gold-soft); }
+.eco-pillar-card__num { position: absolute; top: 1rem; left: 1.1rem; color: #b9c7c0; font-size: 1.6rem; font-weight: 800; line-height: 1; }
+.eco-pillar-card__icon {
+    display: grid;
+    width: 3.2rem;
+    height: 3.6rem;
+    place-items: center;
+    border-radius: 999px 999px 14px 14px;
+    color: var(--card-accent);
+    background: var(--card-soft);
+    font-size: 1.3rem;
+}
+.eco-pillar-card h4 { margin: .35rem 0 0; color: var(--pg-ink); font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+.eco-pillar-card p { margin: 0; color: var(--pg-muted); font-size: .92rem; line-height: 1.85; }
+
+/* steps and contact box side by side */
+.eco-school .max-w-7xl { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 1.25rem; }
+.eco-school .eco-school__intro,
+.eco-school .eco-pillars-block { grid-column: 1 / -1; }
+.eco-school .eco-timeline { margin-top: 1.75rem; border: 1px solid var(--pg-line); border-radius: 22px; padding: 1.5rem; background: #fff; }
+.eco-school .eco-school__cta { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; margin-top: 1.75rem; padding: 1.75rem; }
+.eco-school .eco-school__actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.eco-school .eco-timeline__steps { grid-template-columns: minmax(0, 1fr) !important; gap: 1rem; }
+.eco-school .eco-timeline__steps li { display: flex; gap: .9rem; align-items: flex-start; }
+.eco-school .eco-timeline__steps li > span { flex: 0 0 auto; display: inline-grid; width: 2.4rem; height: 2.4rem; place-items: center; border-radius: 50%; }
+.eco-school .eco-timeline__steps li:not(:last-child)::after { display: none; }
+
+@media (max-width: 1100px) { .eco-pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+    .eco-school .max-w-7xl { display: block; }
+}
+@media (max-width: 560px) {
+    .eco-pillar-grid { grid-template-columns: minmax(0, 1fr); }
+    .eco-pillar-card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: .9rem; padding: 1.25rem 1.1rem; }
+    .eco-pillar-card h4 { flex: 1; margin: 0; }
+    .eco-pillar-card p { flex: 1 1 100%; }
+    .eco-school .eco-school__actions > a { flex: 1 1 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .eco-pillar-card { transition: none; } .eco-pillar-card:hover { transform: none; } }
+.eco-school .eco-timeline { display: block !important; }
+.eco-school .eco-timeline__heading { margin-bottom: 1.1rem; }
+.eco-school .eco-timeline__heading h3 { font-size: clamp(1.2rem, 2.2vw, 1.45rem); }

@@ -27,11 +27,11 @@ which projects are live, and how to take part* (volunteer, donate blood, partner
 2. Sticky section nav: البرامج · تفاصيل المشروع · المدرسة الإيكولوجية · ساهم معنا.
 3. Program browser: two program tabs → project cards.
 4. Project detail opens **directly under the cards** (not far below the page).
-5. Smart eco-school proposal (clearly labelled as a proposal).
+5. Smart eco-school proposal (clearly labelled as a proposal): intro, four pillar cards, three steps, contact box — no 3D model.
 6. «ساهم معنا»: volunteer, donate blood, partner, shop, city memory (coming soon, no fake link).
 7. Site footer.
 
 ## Must not break
 `data-cms-id`, `data-program-family`, `data-family-panel`, `data-project-detail`, `#<id>-detail`, `.program-detail`,
-`#programs-structure`, `#smart-eco-school`, eco-school ids/hooks, `js/cms-connector.js`, `js/eco-school.js`,
+`#programs-structure`, `#smart-eco-school`, `.eco-pillar-card`, `js/cms-connector.js`,
 and `tests/milestone2-browser-qa.cjs` + `tests/cms-frontend-e2e.cjs`.

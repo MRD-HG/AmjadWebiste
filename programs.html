@@ -645,49 +645,33 @@
                 </div>
             </header>
 
-            <div class="eco-school__experience">
-                <div class="eco-visual" id="eco-school-visual">
-                    <div class="eco-visual__stage">
-                        <div class="eco-visual__fallback" id="eco-school-fallback" role="img" aria-label="رسم تصوري لمدرسة مغربية إيكولوجية ذكية" data-translate="programs_eco_visual_alt" data-translate-attr="aria-label">
-                            <span class="eco-building eco-building--main"><i class="fas fa-school" aria-hidden="true"></i></span>
-                            <span class="eco-building eco-building--garden"><i class="fas fa-leaf" aria-hidden="true"></i></span>
-                            <span class="eco-building eco-building--digital"><i class="fas fa-laptop" aria-hidden="true"></i></span>
-                            <span class="eco-building eco-building--club"><i class="fas fa-users" aria-hidden="true"></i></span>
-                            <span class="eco-building eco-building--community"><i class="fas fa-handshake" aria-hidden="true"></i></span>
-                        </div>
-                        <canvas id="eco-school-canvas" class="eco-visual__canvas" aria-hidden="true"></canvas>
-                        <div class="eco-map-hotspots" aria-label="مساحات النموذج التفاعلي" data-translate="programs_eco_map_label" data-translate-attr="aria-label">
-                            <button type="button" class="eco-map-hotspot eco-map-hotspot--green is-selected" data-eco-hotspot="green" aria-pressed="true"><span>01</span><span class="sr-only" data-translate="programs_eco_feature_green_title">البيئة المدرسية الخضراء</span></button>
-                            <button type="button" class="eco-map-hotspot eco-map-hotspot--digital" data-eco-hotspot="digital" aria-pressed="false"><span>02</span><span class="sr-only" data-translate="programs_eco_feature_digital_title">التعلم والوسائط الرقمية</span></button>
-                            <button type="button" class="eco-map-hotspot eco-map-hotspot--clubs" data-eco-hotspot="clubs" aria-pressed="false"><span>03</span><span class="sr-only" data-translate="programs_eco_feature_clubs_title">الأندية التربوية والقيمية</span></button>
-                            <button type="button" class="eco-map-hotspot eco-map-hotspot--community" data-eco-hotspot="community" aria-pressed="false"><span>04</span><span class="sr-only" data-translate="programs_eco_feature_partners_title">الشراكات والمجتمع المحلي</span></button>
-                        </div>
-                        <div class="eco-visual__active" aria-live="polite">
-                            <span data-translate="programs_eco_active_area">الفضاء المبرز الآن</span>
-                            <strong id="eco-visual-active-title" data-translate="programs_eco_feature_green_title">البيئة المدرسية الخضراء</strong>
-                            <small data-translate="programs_eco_map_hint">اختاروا رقماً على المخطط أو محوراً من القائمة لفهم دوره.</small>
-                        </div>
-                        <p class="eco-visual__label"><span data-translate="programs_eco_visual_label">تصور بصري للمشروع</span><small data-translate="programs_eco_visual_not_real">ليس تمثيلاً لمؤسسة قائمة</small></p>
-                    </div>
-                    <p class="eco-visual__status" id="eco-visual-status" role="status" aria-live="polite" data-translate="programs_eco_visual_loading">يُعرض التصور المبسط الآن؛ سيتم تحميل النموذج التفاعلي عند توفره.</p>
-                </div>
-
-                <div class="eco-pillars">
-                    <p class="eco-school__eyebrow" data-translate="programs_eco_axes_title">محاور النموذج</p>
-                    <h3 data-translate="programs_eco_explore_title">اختاروا محوراً لاستكشاف دوره</h3>
-                    <div class="eco-pillar-tabs" role="tablist" aria-label="محاور مشروع المدرسة الذكية الإيكولوجية" data-translate="programs_eco_tabs_label" data-translate-attr="aria-label">
-                        <button type="button" class="eco-pillar-tab is-selected" id="eco-green-tab" role="tab" aria-selected="true" aria-controls="eco-green-panel" tabindex="0" data-eco-pillar="green"><span>01</span><i class="fas fa-tree" aria-hidden="true"></i><strong data-translate="programs_eco_feature_green_title">البيئة المدرسية الخضراء</strong></button>
-                        <button type="button" class="eco-pillar-tab" id="eco-digital-tab" role="tab" aria-selected="false" aria-controls="eco-digital-panel" tabindex="-1" data-eco-pillar="digital"><span>02</span><i class="fas fa-tablet-alt" aria-hidden="true"></i><strong data-translate="programs_eco_feature_digital_title">التعلم والوسائط الرقمية</strong></button>
-                        <button type="button" class="eco-pillar-tab" id="eco-clubs-tab" role="tab" aria-selected="false" aria-controls="eco-clubs-panel" tabindex="-1" data-eco-pillar="clubs"><span>03</span><i class="fas fa-users" aria-hidden="true"></i><strong data-translate="programs_eco_feature_clubs_title">الأندية التربوية والقيمية</strong></button>
-                        <button type="button" class="eco-pillar-tab" id="eco-community-tab" role="tab" aria-selected="false" aria-controls="eco-community-panel" tabindex="-1" data-eco-pillar="community"><span>04</span><i class="fas fa-handshake" aria-hidden="true"></i><strong data-translate="programs_eco_feature_partners_title">الشراكات والمجتمع المحلي</strong></button>
-                    </div>
-
-                    <div class="eco-pillar-detail" aria-live="polite">
-                        <div id="eco-green-panel" role="tabpanel" aria-labelledby="eco-green-tab" data-eco-panel="green"><h4 data-translate="programs_eco_feature_green_title">البيئة المدرسية الخضراء</h4><p data-translate="programs_eco_feature_green_desc">حدائق مدرسية وسلوكات بيئية بسيطة داخل المؤسسة.</p></div>
-                        <div id="eco-digital-panel" role="tabpanel" aria-labelledby="eco-digital-tab" data-eco-panel="digital" hidden><h4 data-translate="programs_eco_feature_digital_title">التعلم والوسائط الرقمية</h4><p data-translate="programs_eco_feature_digital_desc">دعم التعلم والأنشطة باستعمال حلول رقمية بسيطة.</p></div>
-                        <div id="eco-clubs-panel" role="tabpanel" aria-labelledby="eco-clubs-tab" data-eco-panel="clubs" hidden><h4 data-translate="programs_eco_feature_clubs_title">الأندية التربوية والقيمية</h4><p data-translate="programs_eco_feature_clubs_desc">أندية وأنشطة تقود التغيير الإيجابي داخل المدرسة.</p></div>
-                        <div id="eco-community-panel" role="tabpanel" aria-labelledby="eco-community-tab" data-eco-panel="community" hidden><h4 data-translate="programs_eco_feature_partners_title">الشراكات والمجتمع المحلي</h4><p data-translate="programs_eco_feature_partners_desc">شراكات مع الفاعلين التربويين والمحليين والخواص.</p></div>
-                    </div>
+            <div class="eco-pillars-block" aria-labelledby="eco-axes-title">
+                <p class="eco-school__eyebrow" id="eco-axes-title" data-translate="programs_eco_axes_title">محاور النموذج</p>
+                <div class="eco-pillar-grid">
+                <article class="eco-pillar-card eco-pillar-card--green" data-eco-pillar-card="green">
+                    <span class="eco-pillar-card__num" dir="ltr">01</span>
+                    <span class="eco-pillar-card__icon" aria-hidden="true"><i class="fas fa-tree"></i></span>
+                    <h4 data-translate="programs_eco_feature_green_title">البيئة المدرسية الخضراء</h4>
+                    <p data-translate="programs_eco_feature_green_desc">حدائق مدرسية وسلوكات بيئية بسيطة داخل المؤسسة.</p>
+                </article>
+                <article class="eco-pillar-card eco-pillar-card--digital" data-eco-pillar-card="digital">
+                    <span class="eco-pillar-card__num" dir="ltr">02</span>
+                    <span class="eco-pillar-card__icon" aria-hidden="true"><i class="fas fa-tablet-alt"></i></span>
+                    <h4 data-translate="programs_eco_feature_digital_title">التعلم والوسائط الرقمية</h4>
+                    <p data-translate="programs_eco_feature_digital_desc">دعم التعلم والأنشطة باستعمال حلول رقمية بسيطة.</p>
+                </article>
+                <article class="eco-pillar-card eco-pillar-card--clubs" data-eco-pillar-card="clubs">
+                    <span class="eco-pillar-card__num" dir="ltr">03</span>
+                    <span class="eco-pillar-card__icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+                    <h4 data-translate="programs_eco_feature_clubs_title">الأندية التربوية والقيمية</h4>
+                    <p data-translate="programs_eco_feature_clubs_desc">أندية وأنشطة تقود التغيير الإيجابي داخل المدرسة.</p>
+                </article>
+                <article class="eco-pillar-card eco-pillar-card--community" data-eco-pillar-card="community">
+                    <span class="eco-pillar-card__num" dir="ltr">04</span>
+                    <span class="eco-pillar-card__icon" aria-hidden="true"><i class="fas fa-handshake"></i></span>
+                    <h4 data-translate="programs_eco_feature_partners_title">الشراكات والمجتمع المحلي</h4>
+                    <p data-translate="programs_eco_feature_partners_desc">شراكات مع الفاعلين التربويين والمحليين والخواص.</p>
+                </article>
                 </div>
             </div>
 
@@ -961,7 +945,6 @@
     <script src="js/translations.js"></script>
     <script src="js/main.js"></script>
     <script src="js/cms-connector.js"></script>
-    <script src="js/eco-school.js" defer></script>
     <script src="js/agent.js" defer></script>
 </body>
 

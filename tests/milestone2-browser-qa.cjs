@@ -77,19 +77,11 @@ async function testPrograms(page, viewportName) {
   assert(await page.locator('#zakat-detail').isHidden(), 'Detail back-navigation did not close the detail');
 
   await page.locator('#smart-eco-school').scrollIntoViewIfNeeded();
-  await Promise.race([
-    page.locator('#eco-school-visual.is-three-ready').waitFor({ timeout: 15000 }),
-    page.locator('#eco-school-fallback').waitFor({ state: 'visible', timeout: 15000 })
-  ]);
+  assert(await page.locator('#smart-eco-school .eco-pillar-card').count() === 4, 'Eco-School must show its four pillars');
   for (const pillar of ['green', 'digital', 'clubs', 'community']) {
-    await page.locator(`[data-eco-pillar="${pillar}"]`).click();
-    assert(await page.locator(`[data-eco-panel="${pillar}"]`).isVisible(), `Eco-School pillar ${pillar} did not disclose its HTML content`);
-    assert(await page.locator(`[data-eco-hotspot="${pillar}"]`).getAttribute('aria-pressed') === 'true', `Eco-School hotspot ${pillar} did not synchronize`);
+    assert(await page.locator(`[data-eco-pillar-card="${pillar}"] h4`).isVisible(), `Eco-School pillar ${pillar} is not visible`);
   }
-  await page.locator('[data-eco-hotspot="digital"]').click();
-  assert(await page.locator('#eco-digital-tab').getAttribute('aria-selected') === 'true', 'Eco-School map hotspot did not control the explanatory panel');
-  assert((await page.locator('#eco-visual-active-title').textContent()).trim().length > 0, 'Eco-School active area is not identified');
-  assert(await page.locator('#eco-school-canvas').evaluate((element) => getComputedStyle(element).pointerEvents) === 'none', 'Eco-School canvas blocks touch input');
+  assert(await page.locator('#eco-school-canvas').count() === 0, 'Old 3D eco-school model should be removed');
   assert(!await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), `Programs overflow at ${viewportName}`);
   assert(errors.length === 0, `Programs console errors at ${viewportName}: ${errors.join(' | ')}`);
 }
