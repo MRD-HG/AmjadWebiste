@@ -26,6 +26,7 @@
     <meta property="og:site_name" content="جمعية أمجاد">
     <meta property="og:image" content="images/og-image.png">
     <link rel="stylesheet" href="css/site-theme.css">
+    <link rel="stylesheet" href="css/shop-market.css">
 </head>
 
 <body class="rtl">
@@ -82,216 +83,186 @@
         <div class="absolute inset-0 bg-black bg-opacity-30"></div>
         <div class="relative z-10 text-center max-w-4xl mx-auto px-4 fade-in">
             <h1 class="text-4xl md:text-5xl font-bold mb-4" data-translate="shop_h1">متجر أمجاد</h1>
-            <p class="text-xl md:text-2xl" data-translate="shop_p">اطلب تيشرت أو قبعة لدعم أنشطة الجمعية — أكمل الطلب عبر البريد الإلكتروني.</p>
+            <p class="text-xl md:text-2xl" data-translate="shop_p">اطلب تيشرت أو قبعة لدعم أنشطة الجمعية، ونؤكد معك كل طلب شخصياً.</p>
         </div>
     </section>
 
-    <!-- Trust Bar -->
-    <section class="bg-white border-b">
-        <div class="max-w-7xl mx-auto px-4 py-4">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-                <div class="trust-item"><i class="fas fa-hand-holding-heart"></i><span data-translate="shop_trust_support">دعم مباشر للبرامج</span></div>
-                <div class="trust-item"><i class="fas fa-shield-alt"></i><span data-translate="shop_trust_transparent">شفافية ووضوح</span></div>
-                <div class="trust-item"><i class="fas fa-truck"></i><span data-translate="shop_trust_delivery">تسليم محلي</span></div>
-                <div class="trust-item"><i class="fas fa-envelope"></i><span data-translate="shop_trust_email">طلب واضح عبر البريد الإلكتروني</span></div>
-            </div>
-        </div>
+    <!-- Trust strip -->
+    <section class="shop-trust" aria-label="مزايا المتجر" data-shop-label="trustLabel">
+        <ul class="shop-wrap shop-trust__list">
+            <li><i class="fas fa-hand-holding-heart" aria-hidden="true"></i><span data-translate="shop_trust_support">دعم مباشر للبرامج</span></li>
+            <li><i class="fas fa-shield-alt" aria-hidden="true"></i><span data-translate="shop_trust_transparent">شفافية ووضوح</span></li>
+            <li><i class="fas fa-truck" aria-hidden="true"></i><span data-translate="shop_trust_delivery">تسليم محلي</span></li>
+            <li><i class="fas fa-comments" aria-hidden="true"></i><span data-shop-copy="trustConfirm">تأكيد شخصي لكل طلب</span></li>
+        </ul>
     </section>
 
-    <!-- Shop Content -->
-    <section class="section-padding bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="grid lg:grid-cols-3 gap-8 items-start">
+    <!-- Shop content -->
+    <section class="shop-main">
+        <div class="shop-wrap shop-layout">
 
-                <!-- Left: Products + Info -->
-                <div class="lg:col-span-2 space-y-6">
-
-                    <div class="shop-toolbar fade-in">
-                        <div>
-                            <h2 class="text-2xl font-bold text-gray-800" data-translate="shop_products_title">المنتجات</h2>
-                            <p class="text-gray-600 mt-1" data-translate="shop_products_p">اختيارات بسيطة وعملية لدعم الجمعية.</p>
+            <div class="shop-catalog">
+                <header class="shop-head">
+                    <div>
+                        <h2 data-translate="shop_products_title">المنتجات</h2>
+                        <p data-translate="shop_products_p">اختيارات بسيطة وعملية لدعم الجمعية.</p>
+                    </div>
+                    <div class="shop-tools">
+                        <div class="shop-search">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <label class="sr-only" for="shop-search" data-shop-copy="searchLabel">ابحث في المتجر</label>
+                            <input type="search" id="shop-search" autocomplete="off" data-translate="shop_search_ph" placeholder="ابحث عن منتج...">
                         </div>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <div class="relative flex-1">
-                                <i class="fas fa-search shop-search-icon"></i>
-                                <input type="search" id="shop-search" class="border rounded-xl pr-10 pl-3 py-2 w-full" data-translate="shop_search_ph" placeholder="ابحث عن منتج..." />
-                            </div>
-                            <select id="shop-filter" class="border rounded-xl px-3 py-2 w-full sm:w-44">
-                                <option value="all" data-translate="shop_filter_all">الكل</option>
-                                <option value="tshirt" data-translate="shop_filter_tshirt">تيشرت</option>
-                                <option value="cap" data-translate="shop_filter_cap">قبعة</option>
+                        <div class="shop-sort" id="shop-sort-wrap" hidden>
+                            <label class="sr-only" for="shop-sort" data-shop-copy="sortLabel">ترتيب المنتجات</label>
+                            <select id="shop-sort">
+                                <option value="default" data-shop-copy="sortDefault">الترتيب المقترح</option>
+                                <option value="price-asc" data-shop-copy="sortPriceAsc">السعر: من الأقل</option>
+                                <option value="price-desc" data-shop-copy="sortPriceDesc">السعر: من الأعلى</option>
+                                <option value="name" data-shop-copy="sortName">الاسم</option>
                             </select>
                         </div>
                     </div>
+                </header>
 
-                    <div class="grid sm:grid-cols-2 gap-6" id="shop-products">
-                        <!-- Product: T-shirt -->
-                        <article class="product-card-v2 fade-in" data-kind="tshirt" data-product="T-shirt" data-cms-id="tshirt" data-price="0" data-currency="MAD" data-sizes="S,M,L,XL" data-colors="Black,White,Green" data-available="true">
-                            <div class="product-media">
-                                <div class="product-badge" data-translate="shop_badge_best">الأكثر طلباً</div>
-                                <div class="product-icon"><i class="fas fa-shirt"></i></div>
-                            </div>
-                            <div class="product-body">
-                                <h3 class="text-xl font-bold text-gray-800" data-translate="shop_tshirt_title">تيشرت أمجاد</h3>
-                                <p class="text-gray-600 mt-2" data-translate="shop_tshirt_desc">مقاسات متعددة وألوان مختلفة — مناسب للأنشطة والرحلات.</p>
+                <div class="shop-chips" id="shop-chips" role="group" aria-label="تصفية المنتجات" data-shop-label="filterLabel"></div>
+                <p class="sr-only" id="shop-count" role="status"></p>
 
-                                <div class="mt-4 flex flex-wrap gap-2">
-                                    <span class="badge"><i class="fas fa-check"></i><span data-translate="shop_badge_quality">جودة جيدة</span></span>
-                                    <span class="badge"><i class="fas fa-check"></i><span data-translate="shop_badge_comfort">مريحة</span></span>
-                                    <span class="badge"><i class="fas fa-check"></i><span data-translate="shop_badge_support">دعم مباشر</span></span>
-                                </div>
-
-                                <button class="btn-primary btn-sm w-full mt-5 select-product" type="button" data-translate="shop_choose">اختيار هذا المنتج</button>
-                            </div>
-                        </article>
-
-                        <!-- Product: Cap -->
-                        <article class="product-card-v2 fade-in" data-kind="cap" data-product="Cap" data-cms-id="cap" data-price="0" data-currency="MAD" data-sizes="OneSize" data-colors="Black,White,Green" data-available="true">
-                            <div class="product-media">
-                                <div class="product-badge secondary" data-translate="shop_badge_new">متوفر الآن</div>
-                                <div class="product-icon"><i class="fas fa-hat-cowboy"></i></div>
-                            </div>
-                            <div class="product-body">
-                                <h3 class="text-xl font-bold text-gray-800" data-translate="shop_cap_title">قبعة أمجاد</h3>
-                                <p class="text-gray-600 mt-2" data-translate="shop_cap_desc">قبعة مريحة مناسبة للأنشطة الخارجية مع تصميم بسيط.</p>
-
-                                <div class="mt-4 flex flex-wrap gap-2">
-                                    <span class="badge"><i class="fas fa-check"></i><span data-translate="shop_badge_comfort">مريحة</span></span>
-                                    <span class="badge"><i class="fas fa-check"></i><span data-translate="shop_badge_support">دعم مباشر</span></span>
-                                </div>
-
-                                <button class="btn-primary btn-sm w-full mt-5 select-product" type="button" data-translate="shop_choose">اختيار هذا المنتج</button>
-                            </div>
-                        </article>
-                    </div>
-
-                    <!-- Why this helps -->
-                    <div class="feature-card p-6 md:p-8 shadow-lg fade-in">
-                        <h3 class="text-2xl font-bold text-gray-800 mb-2" data-translate="shop_why_title">لماذا الشراء من متجر أمجاد؟</h3>
-                        <p class="text-gray-600" data-translate="shop_why_p">كل طلب يساعدنا على تمويل الأنشطة والبرامج (التربية، الدعم الاجتماعي، المبادرات المحلية) بطريقة بسيطة وواضحة.</p>
-                        <div class="mt-5 grid sm:grid-cols-3 gap-3">
-                            <div class="mini-card"><i class="fas fa-bullseye"></i><span data-translate="shop_why_1">دعم مباشر للبرامج</span></div>
-                            <div class="mini-card"><i class="fas fa-camera"></i><span data-translate="shop_why_2">توثيق الأنشطة</span></div>
-                            <div class="mini-card"><i class="fas fa-people-carry"></i><span data-translate="shop_why_3">تحفيز التطوع</span></div>
+                <!-- js/shop.js adds the picture, colours, price and buttons to each card -->
+                <div class="shop-grid" id="shop-products">
+                    <article class="product-card-v2 fade-in" data-kind="tshirt" data-product="T-shirt" data-cms-id="tshirt" data-price="0" data-currency="MAD" data-sizes="S,M,L,XL" data-colors="Black,White,Green" data-available="true">
+                        <div class="product-media"><div class="product-badge" data-translate="shop_badge_best">الأكثر طلباً</div></div>
+                        <div class="product-body">
+                            <h3 data-translate="shop_tshirt_title">تيشرت أمجاد</h3>
+                            <p data-translate="shop_tshirt_desc">مقاسات متعددة وألوان مختلفة — مناسب للأنشطة والرحلات.</p>
+                            <button class="select-product" type="button">أضف إلى السلة</button>
                         </div>
-                    </div>
-
-                    <!-- FAQ -->
-                    <div class="feature-card p-6 md:p-8 shadow-lg fade-in">
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4" data-translate="shop_faq_title">أسئلة شائعة</h3>
-                        <div class="faq">
-                            <button class="faq-q" type="button"><span data-translate="shop_faq_q1">كيف يتم الطلب؟</span><i class="fas fa-chevron-down"></i></button>
-                            <div class="faq-a" data-translate="shop_faq_a1">اختر المنتج والمقاس واللون والكمية، ثم راجع رسالة البريد الجاهزة وأرسلها بنفسك.</div>
-
-                            <button class="faq-q" type="button"><span data-translate="shop_faq_q2">هل هناك توصيل؟</span><i class="fas fa-chevron-down"></i></button>
-                            <div class="faq-a" data-translate="shop_faq_a2">نرتب التوصيل حسب المدينة والتوفر. اذكر مدينتك وسنتواصل لتأكيد التفاصيل.</div>
-
-                            <button class="faq-q" type="button"><span data-translate="shop_faq_q3">كيف أعرف أن مساهمتي وصلت؟</span><i class="fas fa-chevron-down"></i></button>
-                            <div class="faq-a" data-translate="shop_faq_a3">يبدأ تأكيد الطلب بعد إرسال رسالتك إلى البريد الرسمي للجمعية.</div>
+                    </article>
+                    <article class="product-card-v2 fade-in" data-kind="cap" data-product="Cap" data-cms-id="cap" data-price="0" data-currency="MAD" data-sizes="OneSize" data-colors="Black,White,Green" data-available="true">
+                        <div class="product-media"><div class="product-badge secondary" data-translate="shop_badge_new">متوفر الآن</div></div>
+                        <div class="product-body">
+                            <h3 data-translate="shop_cap_title">قبعة أمجاد</h3>
+                            <p data-translate="shop_cap_desc">قبعة مريحة مناسبة للأنشطة الخارجية مع تصميم بسيط.</p>
+                            <button class="select-product" type="button">أضف إلى السلة</button>
                         </div>
-                    </div>
-
+                    </article>
                 </div>
 
-                <!-- Right: Order panel -->
-                <aside class="order-panel feature-card p-6 md:p-8 shadow-lg fade-in">
-                    <div class="flex items-center justify-between gap-3 flex-wrap">
-                        <h2 class="text-2xl font-bold text-gray-800" data-translate="shop_order_title">طلب عبر البريد الإلكتروني</h2>
-                        <span class="order-badge"><i class="fas fa-envelope"></i><span data-translate="shop_order_badge">جاهز للمراجعة</span></span>
+                <div class="shop-empty" id="shop-empty" hidden>
+                    <p data-shop-copy="noResults">لا توجد منتجات مطابقة.</p>
+                    <button type="button" class="shop-btn shop-btn--ghost" id="shop-reset" data-shop-copy="showAll">عرض كل المنتجات</button>
+                </div>
+
+                <!-- Why buy here -->
+                <section class="shop-why" aria-labelledby="shop-why-title">
+                    <div>
+                        <h2 id="shop-why-title" data-translate="shop_why_title">لماذا الشراء من متجر أمجاد؟</h2>
+                        <p data-translate="shop_why_p">كل طلب يساعدنا على تمويل الأنشطة والبرامج (التربية، الدعم الاجتماعي، المبادرات المحلية) بطريقة بسيطة وواضحة.</p>
+                        <a href="programs.html"><span data-shop-copy="seePrograms">اكتشف البرامج التي تدعمها</span></a>
                     </div>
+                    <ul>
+                        <li><i class="fas fa-bullseye" aria-hidden="true"></i><span data-translate="shop_why_1">دعم مباشر للبرامج</span></li>
+                        <li><i class="fas fa-camera" aria-hidden="true"></i><span data-translate="shop_why_2">توثيق الأنشطة</span></li>
+                        <li><i class="fas fa-people-carry" aria-hidden="true"></i><span data-translate="shop_why_3">تحفيز التطوع</span></li>
+                    </ul>
+                </section>
 
-                    <p class="text-gray-600 mt-2" data-translate="shop_order_p">املأ البيانات واختر المنتج، ثم راجع رسالة البريد وأرسلها إلى الجمعية.</p>
-
-                    <div class="order-summary mt-4">
-                        <div class="flex items-center justify-between">
-                            <div class="text-sm text-gray-600" data-translate="shop_selected">المنتج المختار</div>
-                            <div id="selected-product" class="font-bold text-gray-800">T‑shirt</div>
-                        </div>
-                        <div class="grid grid-cols-3 gap-3 mt-3">
-                            <div>
-                                <div class="text-xs text-gray-500" data-translate="shop_size">المقاس</div>
-                                <div id="selected-size" class="font-semibold">M</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-gray-500" data-translate="shop_color">اللون</div>
-                                <div id="selected-color" class="font-semibold">Black</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-gray-500" data-translate="shop_qty">الكمية</div>
-                                <div id="selected-qty" class="font-semibold">1</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form id="amjad-shop-form" class="grid gap-3 mt-5">
-                        <label class="sr-only" for="shop-name">الاسم الكامل</label>
-                        <input type="text" id="shop-name" name="name" class="border rounded-xl px-3 py-2" required />
-                        <label class="sr-only" for="shop-city">المدينة</label>
-                        <input type="text" id="shop-city" name="city" class="border rounded-xl px-3 py-2" required />
-                        <label class="sr-only" for="shop-phone">رقم الهاتف (اختياري)</label>
-                        <input type="tel" id="shop-phone" name="phone" class="border rounded-xl px-3 py-2" />
-
-                        <!-- Variant controls -->
-                        <div class="variant-grid">
-                            <div id="size-wrap">
-                                <div class="variant-label" data-translate="shop_size">المقاس</div>
-                                <div class="variant-pills" id="size-pills">
-                                    <button type="button" class="pill active" data-value="S">S</button>
-                                    <button type="button" class="pill" data-value="M">M</button>
-                                    <button type="button" class="pill" data-value="L">L</button>
-                                    <button type="button" class="pill" data-value="XL">XL</button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="variant-label" data-translate="shop_color">اللون</div>
-                                <div class="variant-pills" id="color-pills">
-                                    <button type="button" class="pill active" data-value="Black" data-translate="color_black">Black</button>
-                                    <button type="button" class="pill" data-value="White" data-translate="color_white">White</button>
-                                    <button type="button" class="pill" data-value="Green" data-translate="color_green">Green</button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="variant-label" data-translate="shop_qty">الكمية</div>
-                                <div class="qty-stepper">
-                                    <button type="button" class="qty-btn" data-step="-1" aria-label="decrease">-</button>
-                                    <div class="qty-value" id="qty-value">1</div>
-                                    <button type="button" class="qty-btn" data-step="1" aria-label="increase">+</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-3">
-                            <label class="sr-only" for="shop-support">مبلغ دعم إضافي (اختياري)</label>
-                            <input id="shop-support" name="support" type="number" min="0" step="1" class="border rounded-xl px-3 py-2" data-translate="shop_support_ph" placeholder="مبلغ دعم إضافي (اختياري)" />
-                            <label class="sr-only" for="shop-delivery">عنوان أو ملاحظة للتسليم (اختياري)</label>
-                            <input type="text" id="shop-delivery" name="delivery" class="border rounded-xl px-3 py-2" data-translate="shop_delivery_ph" placeholder="عنوان/ملاحظة للتسليم (اختياري)" />
-                        </div>
-
-                        <label class="sr-only" for="shop-note">ملاحظة إضافية</label>
-                        <textarea id="shop-note" name="note" rows="3" class="border rounded-xl px-3 py-2"></textarea>
-
-                        <!-- Hidden values used to prepare the order email -->
-                        <input type="hidden" id="shop-product" name="product" value="T-shirt" />
-                        <input type="hidden" id="shop-size" name="size" value="M" />
-                        <input type="hidden" id="shop-color" name="color" value="Black" />
-                        <input type="hidden" id="shop-qty" name="qty" value="1" />
-
-                        <button id="shop-order-btn" type="submit" class="btn-primary btn-sm w-full">متابعة الطلب عبر البريد الإلكتروني</button>
-
-                        <div class="mt-2 bg-white border rounded-2xl p-4">
-                            <p class="text-sm text-gray-700" data-translate="shop_order_tip">💡 نصيحة: ضع ملاحظة عن اللون/المقاس/الكمية لتسريع تجهيز الطلب.</p>
-                        </div>
-                    </form>
-                </aside>
-
+                <!-- FAQ -->
+                <section class="shop-faq" aria-labelledby="shop-faq-title">
+                    <h2 id="shop-faq-title" data-translate="shop_faq_title">أسئلة شائعة</h2>
+                    <details><summary><span data-translate="shop_faq_q1">كيف يتم الطلب؟</span></summary><p data-translate="shop_faq_a1">أضف المنتجات إلى السلة، واكتب اسمك ومدينتك، ثم راجع الطلب الجاهز وأرسله بنفسك إلى الجمعية.</p></details>
+                    <details><summary><span data-translate="shop_faq_q2">هل هناك توصيل؟</span></summary><p data-translate="shop_faq_a2">نرتب التوصيل حسب المدينة والتوفر. اذكر مدينتك وسنتواصل لتأكيد التفاصيل.</p></details>
+                    <details><summary><span data-translate="shop_faq_q3">كيف أعرف أن مساهمتي وصلت؟</span></summary><p data-translate="shop_faq_a3">يبدأ تأكيد الطلب بعد إرسال رسالتك إلى البريد الرسمي للجمعية.</p></details>
+                </section>
             </div>
+
+            <!-- Cart and order -->
+            <aside class="shop-cart" id="shop-cart" data-step="cart" aria-labelledby="shop-cart-title">
+                <ol class="shop-steps">
+                    <li data-step-mark="cart"><span>1</span><b data-shop-copy="stepCart">السلة</b></li>
+                    <li data-step-mark="details"><span>2</span><b data-shop-copy="stepDetails">بياناتك</b></li>
+                    <li data-step-mark="send"><span>3</span><b data-shop-copy="stepSend">الإرسال</b></li>
+                </ol>
+
+                <div data-step-panel="cart">
+                    <h2 id="shop-cart-title" tabindex="-1"><span data-shop-copy="cartTitle">سلة الطلب</span> <span class="shop-cart__count" id="cart-count" hidden></span></h2>
+                    <div class="shop-cart__empty" id="cart-empty">
+                        <i class="fas fa-shopping-basket" aria-hidden="true"></i>
+                        <p data-shop-copy="cartEmpty">سلتك فارغة. اختر منتجاً لتبدأ طلبك.</p>
+                    </div>
+                    <div id="cart-filled" hidden>
+                        <ul class="cart-lines" id="cart-lines"></ul>
+                        <div id="cart-suggest"></div>
+                        <fieldset class="cart-support">
+                            <legend data-shop-copy="supportTitle">أضف دعماً للبرامج (اختياري)</legend>
+                            <div class="shop-pills" id="support-pills"></div>
+                            <label class="sr-only" for="shop-support" data-shop-copy="supportCustom">مبلغ آخر بالدرهم</label>
+                            <input type="number" id="shop-support" min="0" max="100000" step="1" inputmode="numeric" dir="ltr" hidden>
+                        </fieldset>
+                        <dl class="cart-total" id="cart-total"></dl>
+                        <button type="button" class="shop-btn" id="cart-next" data-shop-copy="next">متابعة الطلب</button>
+                    </div>
+                </div>
+
+                <form id="amjad-shop-form" data-step-panel="details" hidden>
+                    <h2 tabindex="-1" data-shop-copy="detailsTitle">بيانات الطلب</h2>
+                    <div class="shop-field"><label for="shop-name" data-shop-copy="name">الاسم الكامل</label><input type="text" id="shop-name" name="name" autocomplete="name" required></div>
+                    <div class="shop-field"><label for="shop-city" data-shop-copy="city">المدينة</label><input type="text" id="shop-city" name="city" autocomplete="address-level2" required></div>
+                    <div class="shop-field"><label for="shop-phone" data-shop-copy="phone">الهاتف (اختياري، لتسريع التأكيد)</label><input type="tel" id="shop-phone" name="phone" autocomplete="tel" dir="ltr"></div>
+                    <fieldset class="shop-field shop-delivery">
+                        <legend data-shop-copy="deliveryTitle">كيف تفضّل الاستلام؟</legend>
+                        <label><input type="radio" name="method" value="delivery" checked><span data-shop-copy="deliveryHome">توصيل إلى مدينتي</span></label>
+                        <label><input type="radio" name="method" value="pickup"><span data-shop-copy="deliveryPickup">استلام من الجمعية</span></label>
+                        <small data-shop-copy="deliveryNote">تؤكد لك الجمعية الطريقة والتكلفة قبل أي دفع.</small>
+                    </fieldset>
+                    <div class="shop-field" id="address-field"><label for="shop-delivery" data-shop-copy="address">العنوان (اختياري)</label><input type="text" id="shop-delivery" name="delivery" autocomplete="street-address"></div>
+                    <div class="shop-field"><label for="shop-note" data-shop-copy="note">ملاحظة (اختياري)</label><textarea id="shop-note" name="note" rows="2"></textarea></div>
+                    <button id="shop-order-btn" type="submit" class="shop-btn" data-shop-copy="review">مراجعة الطلب</button>
+                    <button type="button" class="shop-btn shop-btn--ghost" data-go-step="cart" data-shop-copy="backCart">العودة إلى السلة</button>
+                </form>
+
+                <div data-step-panel="send" hidden>
+                    <h2 tabindex="-1" data-shop-copy="sendTitle">طلبك جاهز للإرسال</h2>
+                    <p class="shop-send__note" data-shop-copy="sendNote">لم يُرسل الطلب بعد. اختر طريقة لإرساله إلى الجمعية.</p>
+                    <p class="shop-ref"><span data-shop-copy="reference">مرجع الطلب</span> <strong id="order-ref" dir="ltr"></strong></p>
+                    <pre class="shop-message" id="order-message" tabindex="0"></pre>
+                    <a class="shop-btn shop-btn--whatsapp" id="order-whatsapp-link" target="_blank" rel="noopener" hidden><i class="fab fa-whatsapp" aria-hidden="true"></i><span data-shop-copy="sendWhatsapp">إرسال عبر واتساب</span></a>
+                    <a class="shop-btn" id="order-email-link"><i class="fas fa-envelope" aria-hidden="true"></i><span data-shop-copy="sendEmail">إرسال عبر البريد</span></a>
+                    <button type="button" class="shop-btn shop-btn--ghost" id="order-copy"><i class="fas fa-copy" aria-hidden="true"></i><span data-shop-copy="copyOrder">نسخ نص الطلب</span></button>
+                    <p class="shop-send__to"><span data-shop-copy="sendTo">البريد الرسمي:</span> <span id="order-email" dir="ltr"></span></p>
+                    <div class="shop-send__foot">
+                        <button type="button" data-go-step="details" data-shop-copy="editOrder">تعديل الطلب</button>
+                        <button type="button" id="order-done" data-shop-copy="orderDone">أرسلته، أفرغ السلة</button>
+                    </div>
+                </div>
+            </aside>
         </div>
     </section>
 
+    <!-- Quick view -->
+    <dialog class="shop-qv" id="shop-qv" aria-labelledby="qv-title">
+        <button type="button" class="shop-qv__close" id="qv-close" aria-label="إغلاق" data-shop-label="close"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="shop-qv__grid">
+            <div class="shop-qv__media" id="qv-media"></div>
+            <div class="shop-qv__body">
+                <h2 id="qv-title" tabindex="-1"></h2>
+                <p class="product-price" id="qv-price"></p>
+                <p class="shop-qv__desc" id="qv-desc"></p>
+                <div class="shop-option"><h3><span data-shop-copy="color">اللون</span>: <b id="qv-color-name"></b></h3><div class="shop-swatches" id="qv-colors"></div></div>
+                <div class="shop-option" id="qv-size-wrap"><h3><span data-shop-copy="size">المقاس</span></h3><div class="shop-pills" id="qv-sizes"></div><p class="shop-error" id="qv-size-error" role="alert"></p></div>
+                <div class="shop-option"><h3 data-shop-copy="qty">الكمية</h3><div id="qv-qty"></div></div>
+                <button type="button" class="shop-btn" id="qv-add" data-shop-copy="add">أضف إلى السلة</button>
+                <div class="shop-qv__links">
+                    <button type="button" id="qv-fav"></button>
+                    <button type="button" id="qv-share"><i class="fas fa-share-alt" aria-hidden="true"></i><span data-shop-copy="share">مشاركة</span></button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
-
+    <!-- Mobile cart bar -->
+    <button type="button" class="shop-bar" id="shop-bar" hidden><span id="shop-bar-text"></span><b data-shop-copy="viewCart">عرض السلة</b></button>
+    <div class="shop-toast" id="shop-toast" role="status" aria-live="polite"></div>
 
 <footer class="bg-gray-800 text-white py-12">
         <div class="max-w-7xl mx-auto px-4">

@@ -373,6 +373,7 @@ function save_page_item(string $pageId, int $expectedCollectionRevision, int $ex
     } elseif ($pageId === 'contact') {
         $settings = array(
             'phone' => request_value('phone'),
+            'whatsapp' => request_value('whatsapp'),
             'email' => request_value('email'),
             'secondary_email' => request_value('secondary_email'),
             'map_url' => request_value('map_url'),
@@ -383,6 +384,9 @@ function save_page_item(string $pageId, int $expectedCollectionRevision, int $ex
             'tiktok' => request_value('tiktok'),
             'linkedin' => request_value('linkedin'),
         );
+        if ($settings['whatsapp'] !== '' && !preg_match('/^(?:\+|00)?[0-9]{9,15}$/', preg_replace('/[\s().-]+/', '', $settings['whatsapp']))) {
+            throw new InvalidArgumentException('رقم واتساب غير صالح.');
+        }
         foreach (array('email', 'secondary_email') as $emailField) {
             if ($settings[$emailField] !== '' && filter_var($settings[$emailField], FILTER_VALIDATE_EMAIL) === false) {
                 throw new InvalidArgumentException('صيغة البريد الإلكتروني غير صالحة.');

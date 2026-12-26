@@ -174,6 +174,7 @@
             document.querySelectorAll('a[href^="mailto:"]').forEach((node) => { node.href = 'mailto:' + settings.email; setText(node, settings.email); });
             document.querySelectorAll('[data-amjad="contact-email"]').forEach((node) => setText(node, settings.email));
         }
+        document.documentElement.dataset.whatsapp = String(settings.whatsapp || '');
         if (settings.phone) document.querySelectorAll('a[href^="tel:"]').forEach((node) => { node.href = 'tel:' + settings.phone.replace(/[^+0-9]/g, ''); setText(node, settings.phone); });
         const networks = { facebook: 'facebook.com', instagram: 'instagram.com', x: 'x.com', youtube: 'youtube.com', tiktok: 'tiktok.com', linkedin: 'linkedin.com' };
         Object.keys(networks).forEach((name) => {

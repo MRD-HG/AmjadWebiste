@@ -104,13 +104,12 @@ const doc = (items, managedIds = items.map((item) => item.id)) => ({ _meta: { sc
 
     await page.goto(`${base}/shop.html`, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('html[data-cms="ready"]');
     assert(await page.locator('[data-cms-id="qa-bag"]').count() === 1, 'Published product card was not created.');
+    assert(await page.locator('[data-filter="bag"]').count() === 1, 'New CMS product category did not become a filter.');
     await page.locator('[data-cms-id="qa-bag"] .select-product').click();
-    assert(await page.locator('#shop-product').inputValue() === 'AMJAD-BAG', 'Generated product did not integrate with order selection.');
-    assert(await page.locator('#shop-size').inputValue() === 'OneSize', 'CMS product sizes did not drive order variants.');
-    assert(await page.locator('#shop-color').inputValue() === 'Green', 'CMS product colors did not drive order variants.');
-    assert((await page.locator('#selected-price').innerText()).includes('100'), 'CMS price did not reach the order summary.');
-    await page.fill('#shop-name', 'QA User'); await page.fill('#shop-city', 'Skhirat'); await page.click('#shop-order-btn');
-    const orderHref = await page.locator('.form-status a').getAttribute('href');
+    assert(await page.locator('#cart-lines .cart-line').count() === 1, 'Generated product did not reach the cart.');
+    assert((await page.locator('#cart-total').innerText()).includes('100'), 'CMS price did not reach the cart total.');
+    await page.click('#cart-next'); await page.fill('#shop-name', 'QA User'); await page.fill('#shop-city', 'Skhirat'); await page.click('#shop-order-btn');
+    const orderHref = await page.locator('#order-email-link').getAttribute('href');
     assert(orderHref.includes('cms@example.org') && orderHref.includes('AMJAD-BAG') && orderHref.includes('100'), 'Order email did not use CMS contact/product data.');
     await page.screenshot({ path: path.join(screenshots, 'shop-cms-product.png'), fullPage: true });
 

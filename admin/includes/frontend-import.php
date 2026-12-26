@@ -256,7 +256,7 @@ function frontend_import_candidates(): array
     } catch (Throwable $error) { $warnings[] = $error->getMessage(); }
     $candidates['pages']['president'] = frontend_import_record('president', $president, $order++, array('image_id'=>$presidentImage,'settings'=>array()));
     $contact = frontend_import_translations($dictionary, $bindings, array('address'=>array('contact_address_city','contact_address_street','contact_address_landmark'),'opening_hours'=>'contact_phone_hours'));
-    $candidates['pages']['contact'] = frontend_import_record('contact', $contact, $order++, array('settings'=>array('phone'=>'','email'=>'contact@associationamjad.ma','secondary_email'=>'','map_url'=>'','facebook'=>'','instagram'=>'','x'=>'','youtube'=>'','tiktok'=>'','linkedin'=>'')), array('رقم الهاتف والروابط الاجتماعية غير موثقة في الواجهة وتحتاج مراجعة.'));
+    $candidates['pages']['contact'] = frontend_import_record('contact', $contact, $order++, array('settings'=>array('phone'=>'','whatsapp'=>'','email'=>'contact@associationamjad.ma','secondary_email'=>'','map_url'=>'','facebook'=>'','instagram'=>'','x'=>'','youtube'=>'','tiktok'=>'','linkedin'=>'')), array('رقم الهاتف والروابط الاجتماعية غير موثقة في الواجهة وتحتاج مراجعة.'));
 
     $productMap = array('tshirt'=>array('tshirt','T-shirt','shop_tshirt_title','shop_tshirt_desc','shop_badge_best'),'cap'=>array('cap','Cap','shop_cap_title','shop_cap_desc','shop_badge_new'));
     foreach ($productMap as $id => $map) {
